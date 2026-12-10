@@ -31,3 +31,7 @@ Each reading section owns its future pages under its own directory. Keep page fi
 Preview: `python3 -m http.server 8000` from this directory, then open `http://localhost:8000`. GitHub Pages publishes `main` from the repository root. Keep the root entry page so `https://saebok.github.io` resolves correctly.
 
 The current entrance uses CSS scenery and the original generated Saebok logo. A cinematic walk-in video and private backend/database/local AI are future work. No secrets, consultations, or database files belong in this repository. Korean and English are active in the language selector; switching preserves the current section.
+
+## Shared layout rule
+
+All Korean and English content pages must keep the brand/tagline/service notice footer at the bottom of the viewport when content is short, and after all content when a page scrolls. Use the shared flex page shell in assets/style.css. Never position the footer over content or repeat it inside a section. Preserve this rule when adding future pages.
