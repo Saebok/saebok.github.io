@@ -1,0 +1,34 @@
+/* Shared disclosure treatment for reading content only; calendar/year cards are untouched. */
+.live-reading .reading-disclosure,#compatibility-result .reading-disclosure{
+ padding:22px 24px;margin:16px 0;border:1px solid #bda77533;border-radius:12px;background:#ffffff03;text-align:left;
+}
+.live-reading .reading-disclosure>summary,#compatibility-result .reading-disclosure>summary{
+ display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:38px;padding:0;margin:0;
+ color:#dbc89e;font-family:inherit;font-size:23px;line-height:1.5;font-weight:600;cursor:pointer;list-style:none;
+}
+.reading-disclosure>summary::-webkit-details-marker{display:none}
+.reading-disclosure>summary::marker{content:''}
+.reading-disclosure .reading-summary-label{display:block;min-width:0;overflow-wrap:anywhere}
+.live-reading .reading-disclosure>summary h3,#compatibility-result .reading-disclosure>summary h3{
+ font:inherit;color:inherit;margin:0;text-align:left;letter-spacing:inherit;
+}
+.live-reading .reading-disclosure[open]>summary,#compatibility-result .reading-disclosure[open]>summary{margin-bottom:18px}
+.reading-disclosure>summary .reading-toggle{flex:0 0 22px;text-align:center;transform:none;font-size:23px;line-height:1}
+.reading-disclosure>summary .reading-toggle::before{content:'+'}
+.reading-disclosure[open]>summary .reading-toggle::before{content:'−'}
+.reading-disclosure>summary:focus-visible{outline:2px solid #dbc89e;outline-offset:7px;border-radius:3px}
+@media(max-width:600px){
+ .live-reading .reading-disclosure,#compatibility-result .reading-disclosure{padding:20px}
+ .live-reading .reading-disclosure>summary,#compatibility-result .reading-disclosure>summary{font-size:21px;gap:14px}
+}
+/* Saju's older open-state rule rotated all spans; keep the shared title and icon upright. */
+.reading-disclosure.reading-disclosure>summary .reading-summary-label,
+.reading-disclosure.reading-disclosure>summary .reading-toggle{transform:none}
+
+/* Approved year layout: independent full-width rows, original reading text retained. */
+.wealth-reading .wealth-years{display:block;margin-top:24px}
+.wealth-reading .wealth-year.reading-disclosure{margin:14px 0;padding:20px 24px}
+.live-reading .wealth-year.reading-disclosure>summary h4{font:inherit;color:inherit;margin:0;line-height:1.6}
+.wealth-reading .wealth-year>p{font-size:18px;line-height:1.85;margin:0}
+.wealth-reading .wealth-year>h5{font-size:16px;color:var(--gold);margin:20px 0 8px}
+@media(max-width:600px){.wealth-reading .wealth-year.reading-disclosure{padding:18px}.wealth-reading .wealth-year>p{font-size:17px}}

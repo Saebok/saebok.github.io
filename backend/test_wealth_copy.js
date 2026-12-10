@@ -2,7 +2,7 @@ const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/st
 const scope={window:{},document:{getElementById(id){return {value:id==='reading-name'?'Fictional Guest':'1990-01-15'};}},Date,Intl};
 vm.runInNewContext(fs.readFileSync('assets/wealth-copy.js','utf8'),scope);vm.runInNewContext(fs.readFileSync('assets/wealth.js','utf8'),scope);
 const copy=scope.window.SaebokWealthCopy;
-const make=(tag,text,cls)=>({tag,text:text||'',className:cls||'',children:[],dataset:{},classList:{add(){}},append(...v){this.children.push(...v);},focus(){},scrollIntoView(){}});
+const make=(tag,text,cls)=>({tag,text:text||'',className:cls||'',children:[],dataset:{},setAttribute(key,value){this[key]=value;},classList:{add(){}},append(...v){this.children.push(...v);},focus(){},scrollIntoView(){}});
 const text=n=>n.text+' '+n.children.map(text).join(' ');
 for(const lang of ['en','ko']){
  assert.equal(Object.keys(copy.profiles).length,10);assert.equal(Object.keys(copy.roles).length,10);
