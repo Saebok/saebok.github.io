@@ -2,13 +2,32 @@
 
 Korean-first, free fortune-reading interface. Static introductory pages only; no personal information is collected and no AI readings are generated yet.
 
-## Pages
+## File organization
 
-- `index.html`: entrance and three scroll choices
-- `saju_사주.html`: saju introduction
-- `fortune_운세.html`: fortune introduction
-- `compatibility_궁합.html`: compatibility introduction
+```text
+index.html                         # GitHub Pages entry → Korean homepage
+html/
+  homepage/
+    kr/
+      index.html                   # Korean entrance + three scroll choices
+      saju/
+        saju_사주.html
+      fortune/
+        fortune_운세.html
+      compatibility/
+        compatibility_궁합.html
+    en/
+      README.md                    # Reserved; English pages come later
+assets/
+  logo.png                         # Shared original Saebok logo
+  favicon.svg
+  style.css
+  app.js
+.nojekyll
+```
 
-Preview: `python3 -m http.server 8000` from this directory. GitHub Pages publishes `main` from the repository root.
+Each reading section owns its future pages under its own directory. Keep page filenames English first, underscore, then Korean (for example `saju_사주.html`); keep `index.html` as the conventional homepage entry. English will mirror the Korean section layout when introduced. Use relative paths for navigation and shared assets; do not duplicate logos or styles into every locale. Keep a future backend outside this static publishing repository.
 
-The current entrance uses CSS scenery and the original generated Saebok logo. A cinematic walk-in video and the private backend/database/local AI are future work. No secrets, consultations, or database files belong in this repository.
+Preview: `python3 -m http.server 8000` from this directory, then open `http://localhost:8000`. GitHub Pages publishes `main` from the repository root. Keep the root entry page so `https://saebok.github.io` resolves correctly.
+
+The current entrance uses CSS scenery and the original generated Saebok logo. A cinematic walk-in video and private backend/database/local AI are future work. No secrets, consultations, or database files belong in this repository. English is not active in the language selector yet.
