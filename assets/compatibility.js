@@ -26,6 +26,7 @@
  function renderResult(data){
   result.replaceChildren();result.append(make('p',t('resultEyebrow'),'eyebrow'));const title=make('h2',t('resultTitle'));title.id='compatibility-result-title';title.tabIndex=-1;result.append(title,make('p',t('limit'),'compatibility-note'));
   if(data.people.some(chart=>chart.unknownTime))result.append(make('p',lang==='ko'?'태어난 시간을 모르는 분이 있어 확인할 수 있는 정보로만 읽었어요. 자세한 내용은 아래 명식에서 확인할 수 있습니다.':'A birth time is unknown, so this reading uses the information available. You can see what was left open in the chart details.','field-note'));
+  if(window.SaebokCompatibilityVisuals)result.append(window.SaebokCompatibilityVisuals.render(data,profiles.map(p=>p.name()),lang,make));
   const chartDetails=make('details',undefined,'compatibility-chart-details');chartDetails.append(make('summary',lang==='ko'?'두 사람의 명식과 자세한 해석 보기':'See your charts and detailed interpretation'));
   const labels=['hour','day','month','year'];data.people.forEach((chart,index)=>{
    const card=make('article',undefined,'pair-chart');card.append(make('p',t(index===0?'person1':'person2'),'eyebrow'),make('h3',profiles[index].name()));

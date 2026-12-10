@@ -12,7 +12,7 @@
    const shell=document.createElement('div');shell.className='result-video-shell';
    const heading=document.createElement('h2');heading.id='result-video-heading';heading.textContent=ko?'잠시 후, 당신의 이야기가 열립니다.':'Your story will appear after this video.';
    const label=document.createElement('p');label.className='eyebrow';label.textContent=ko?'장비천국 · 30초 소개 영상':'JANGBI CHEONGUK · 30-SECOND INTRODUCTION';
-   const video=document.createElement('video');video.id='result-gate-video';video.playsInline=true;video.preload='auto';video.controls=false;video.disablePictureInPicture=true;video.disableRemotePlayback=true;video.setAttribute('controlslist','nodownload noremoteplayback noplaybackrate');video.setAttribute('aria-label',ko?'장비천국 한국어 소개 영상':'Jangbi Cheonguk English introduction');video.src=new URL('media/jangbi-cheonguk-'+(ko?'ko':'en')+'-30s.mp4',assetBase).href;
+   const video=document.createElement('video');video.id='result-gate-video';video.muted=Boolean(window.SaebokSound?.muted);video.playsInline=true;video.preload='auto';video.controls=false;video.disablePictureInPicture=true;video.disableRemotePlayback=true;video.setAttribute('controlslist','nodownload noremoteplayback noplaybackrate');video.setAttribute('aria-label',ko?'장비천국 한국어 소개 영상':'Jangbi Cheonguk English introduction');video.src=new URL('media/jangbi-cheonguk-'+(ko?'ko':'en')+'-30s.mp4',assetBase).href;
    const status=document.createElement('p');status.className='result-video-status';status.setAttribute('role','status');status.setAttribute('aria-live','polite');
    const controls=document.createElement('div');controls.className='result-video-actions';
    const start=document.createElement('button');start.type='button';start.hidden=true;start.textContent=ko?'영상 재생':'Play video';
@@ -41,7 +41,7 @@
    document.addEventListener('visibilitychange',visibility);
    dialog.addEventListener('cancel',event=>event.preventDefault());
    start.addEventListener('click',()=>{if(failed){video.load();start.textContent=ko?'영상 재생':'Play video';}play();});
-   sound.addEventListener('click',()=>{video.muted=!video.muted;syncSound();if(video.paused&&!failed)play();});
+   sound.addEventListener('click',()=>{video.muted=!video.muted;window.SaebokSound?.setMuted(video.muted);syncSound();if(video.paused&&!failed)play();});
    video.addEventListener('ended',()=>{
     if(finished||!Number.isFinite(video.duration)||video.currentTime<video.duration-.25)return;
     finished=true;document.removeEventListener('visibilitychange',visibility);video.pause();video.removeAttribute('src');video.load();dialog.close();dialog.remove();document.body.classList.remove('result-video-open');active=false;resolve();

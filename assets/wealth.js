@@ -5,6 +5,7 @@ window.SaebokWealth={render(data,result,create,ko){
  const title=create('h2',ko?name+'님의 재물과 기회':name+' · Wealth & Fortune');title.id='live-reading-title';title.tabIndex=-1;
  result.classList.add('wealth-reading');result.append(create('p',ko?'나의 가능성을 펼쳐 보는 시간':'OPENING THE POSSIBILITIES','eyebrow'),title,
   create('p',ko?'돈을 벌고, 일을 고르고, 새로운 일을 시작하는 나의 모습을 돌아보세요. 아래 이야기는 전통 상징을 쉽게 풀어 쓴 성찰용 해설입니다. 맞는 부분과 다른 부분을 자신의 경험에 비추어 읽어 보세요.':'Explore how you approach earning, choosing work, and starting something new. These stories translate traditional symbols into reflection prompts. Notice what fits your experience and what does not.'));
+ window.SaebokFortuneVisuals?.render(data,result,create,ko);
  const section=(heading,text)=>{const s=create('section',undefined,'meaning-card');s.append(create('h3',heading));if(text)s.append(create('p',text));result.append(s);return s;};
  section(ko?'나와 돈의 관계 · '+profile[0]:'Your relationship with money · '+profile[0],profile[1]+(personal?' '+personal.money:''));
  section(ko?'어떤 일에서 나의 쓸모를 찾을까요?':'Where could your abilities become useful?',profile[2]+(personal?' '+personal.career:''));

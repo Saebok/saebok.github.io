@@ -43,7 +43,7 @@ The approved eight-second entrance overlays the homepage, with a speaker icon, l
 
 Each result follows the required 30-second language-matched, site-hosted Jangbi Cheonguk clip. No result-video skip or language selector. After reveal, the page offers Back to home rather than another consultation. Reloading/new visits are not a persistent per-person restriction.
 
-Joseon Temple by Audionary loops quietly with a separate speaker control and footer credit. Playback can require a user gesture. It pauses during entrance/result videos and while the tab is hidden. License/source notes: [media README](assets/media/README.md). Separate 새복 whisper audio is not implemented. No new paid media generation was performed.
+Joseon Temple by Audionary loops quietly with a separate speaker control and footer credit. Playback can require a user gesture. It pauses during entrance/result videos and while the tab is hidden. License/source notes: [media README](assets/media/README.md). The approved original Soft 새복 clip plays only when the entrance logo transition finishes, at 80% player volume and with shared mute. It never plays on clicks. Session storage contains only the mute preference, not reading inputs or results. No new paid media generation was performed.
 
 Never incur paid services, subscriptions, or generation credits without explicit advance approval of the exact cost/consumption. See [project instructions](AGENTS.md).
 
@@ -52,3 +52,9 @@ Never incur paid services, subscriptions, or generation credits without explicit
 Python checks: `backend/.venv/bin/python -m unittest discover -s backend -q`.
 
 Node checks: `node backend/test_compatibility_copy.js`, `node backend/test_wealth_copy.js`, and `node backend/test_zodiac_copy.js`. `backend/test_whole_chart_copy.js` accepts JSON fixtures generated with the local calculator; it checks changes with a fixed Day Master, partner-order invariance and missing birth information. Keep generated fixture inputs outside the repository and use fictional details.
+
+## Latest release — 2026-12-11
+
+Added Fortune pillar/element visuals and Compatibility connection-pattern/paired-element visuals without removing existing readings. Connection counts are symbolic chart links, not a compatibility percentage. The original Soft whisper now plays only at the entrance logo-to-landing reveal, at 80% with shared mute; clicks are silent.
+
+Public HTTPS backend preparation and launch gates: [DEPLOYMENT.md](DEPLOYMENT.md). Public reading fallback remains enabled until a real HTTPS API has passed external testing.

@@ -1,0 +1,18 @@
+.fortune-visual-overview{margin:32px 0 36px;padding:26px 22px;border:1px solid #bda77544;border-radius:16px;background:radial-gradient(ellipse at top,#c5a86b09,transparent 65%)}
+.fortune-visual-overview>.eyebrow{text-align:center;margin-bottom:20px}
+.fortune-visual-overview .fortune-pillars{margin:0 0 26px;gap:10px}
+.fortune-pillars .pillar{padding:18px 6px;background:#ffffff02}
+.fortune-pillars .pillar p{font-size:14px;margin:0}
+.fortune-pillars .pillar strong{font-size:38px;margin:16px auto}
+.fortune-pillars .pillar h3{font-size:20px;margin:10px 0}
+.fortune-pillars .pillar small{font-size:12px}
+.fortune-pillars .fortune-day-pillar{border-color:#dbc89e99;background:#d9b97908}
+.fortune-elements{display:grid;grid-template-columns:210px minmax(0,1fr);align-items:center;gap:22px;padding-top:24px;border-top:1px solid #bda77533;margin:0}
+.fortune-elements svg{display:block;width:100%;max-width:220px;height:auto;margin:auto;font-family:inherit}
+.fortune-elements h3{font-size:22px;color:#dbc89e;margin:0 0 12px}
+.fortune-element-legend{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.fortune-element-legend li{display:grid;grid-template-columns:12px 1fr auto;align-items:center;gap:10px;font-size:16px}
+.fortune-element-legend i{width:9px;height:9px;border-radius:50%;display:block}
+.fortune-element-legend strong{font-size:17px;font-weight:500;color:#ede5d2}
+.fortune-elements .field-note{font-size:12px;line-height:1.7;margin:14px 0 0}
+@media(max-width:620px){.fortune-visual-overview{padding:22px 14px}.fortune-elements{grid-template-columns:1fr;gap:14px}.fortune-elements svg{max-width:190px}.fortune-elements figcaption{width:100%}.fortune-pillars .pillar strong{font-size:30px}.fortune-pillars .pillar h3{font-size:17px}.fortune-pillars .pillar small{font-size:10px}.fortune-visual-overview .fortune-pillars{gap:6px}}

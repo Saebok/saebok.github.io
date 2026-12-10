@@ -2,3 +2,12 @@ backend/.venv/
 __pycache__/
 *.pyc
 .DS_Store
+
+# Private deployment credentials and runtime files
+.env
+.env.*
+!.env.example
+run/
+backend/.venv-public/
+*.pem
+*.key

@@ -1,6 +1,8 @@
+> Current status — 2026-12-11: all three reading APIs run on nf11 for office testing. Historical draft notes below retain earlier milestones; current behavior is summarized in the repository README. Public GitHub Pages remains on the availability fallback. No public tunnel is active. See [HTTPS deployment plan](../DEPLOYMENT.md) before exposing any API.
+
 # New Luck local Saju backend
 
-Free, local Python calculation. No paid service, API key, external reading website, AI model, or database is used. The English/Korean forms now calculate arbitrary supported Gregorian birth dates rather than displaying a fixed sample. Explanations are original fixed templates selected by the Day Master's element, not an AI interpretation of the full chart.
+Free, local Python calculation. No paid service, API key, external reading website, AI model, or database is used. The English/Korean forms now calculate arbitrary supported Gregorian birth dates rather than displaying a fixed sample. Explanations are authored bilingual rules using the known whole-chart features described in the latest update below; no AI model is involved.
 
 ## Run
 

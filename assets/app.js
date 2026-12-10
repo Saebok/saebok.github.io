@@ -31,7 +31,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const me
  function syncSound(){const label=video.muted?text.on:text.off;sound.textContent=video.muted?'🔇':'🔊';sound.setAttribute('aria-label',label);sound.title=label;sound.classList.add('sound-toggle');sound.setAttribute('aria-pressed',String(!video.muted));}
  function top(){window.scrollTo({top:0,left:0,behavior:'instant'});}
  function complete(){
-  player.hidden=true;player.classList.remove('is-blooming');leaving=false;document.body.classList.remove('intro-open');background.forEach(el=>el.inert=false);replay.hidden=false;
+  player.hidden=true;player.classList.remove('is-blooming');leaving=false;document.body.classList.remove('intro-open');background.forEach(el=>el.inert=false);replay.hidden=false;window.SaebokSound?.playBrand();
   if(resetToTop){const heading=document.querySelector('.hero h1');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});top();requestAnimationFrame(top);}
   else (returnFocus||document.querySelector('.enter')).focus({preventScroll:true});
  }
@@ -59,10 +59,10 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const me
   clearTimeout(fadeTimer);clearTimeout(timer);const token=++run;active=true;leaving=false;resetToTop=initial;if(initial)top();
   returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;if(returnFocus===document.body)returnFocus=null;
   background.forEach(el=>el.inert=true);player.hidden=false;player.classList.remove('is-blooming');document.body.classList.add('intro-open');
-  video.muted=false;syncSound();status.textContent=text.playing;video.currentTime=0;skip.focus({preventScroll:true});attempt(token);
+  video.muted=Boolean(window.SaebokSound?.muted);syncSound();status.textContent=text.playing;video.currentTime=0;skip.focus({preventScroll:true});attempt(token);
  }
  replay.addEventListener('click',()=>play(false));skip.addEventListener('click',()=>reveal());
- sound.addEventListener('click',()=>{video.muted=!video.muted;syncSound();if(active)attempt(run);});
+ sound.addEventListener('click',()=>{video.muted=!video.muted;window.SaebokSound?.setMuted(video.muted);syncSound();if(active)attempt(run);});
  video.addEventListener('ended',()=>reveal());video.addEventListener('error',()=>reveal());
  video.addEventListener('playing',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(active)reveal();},Math.max(12000,(video.duration||8)*1000+4000));});
  player.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();reveal();}if(event.key==='Tab'){const controls=[sound,skip],first=controls[0],last=controls[controls.length-1];if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
