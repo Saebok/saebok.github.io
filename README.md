@@ -1,1 +1,33 @@
-# saebok.github.io
+# 새복 · Saebok
+
+Korean and English, free fortune-reading interface. Static introductory pages only; no personal information is collected and no AI readings are generated yet.
+
+## File organization
+
+```text
+index.html                         # GitHub Pages entry → Korean homepage
+html/
+  homepage/
+    kr/
+      index.html                   # Korean entrance + three scroll choices
+      saju/
+        saju_사주.html
+      fortune/
+        fortune_운세.html
+      compatibility/
+        compatibility_궁합.html
+    en/
+      index.html + three sections  # Matching English pages
+assets/
+  logo.png                         # Shared original Saebok logo
+  favicon.svg
+  style.css
+  app.js
+.nojekyll
+```
+
+Each reading section owns its future pages under its own directory. Keep page filenames English first, underscore, then Korean (for example `saju_사주.html`); keep `index.html` as the conventional homepage entry. English mirrors the Korean section layout and uses New Luck as its brand name. Use relative paths for navigation and shared assets; do not duplicate logos or styles into every locale. Keep a future backend outside this static publishing repository.
+
+Preview: `python3 -m http.server 8000` from this directory, then open `http://localhost:8000`. GitHub Pages publishes `main` from the repository root. Keep the root entry page so `https://saebok.github.io` resolves correctly.
+
+The current entrance uses CSS scenery and the original generated Saebok logo. A cinematic walk-in video and private backend/database/local AI are future work. No secrets, consultations, or database files belong in this repository. Korean and English are active in the language selector; switching preserves the current section.
