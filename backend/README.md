@@ -1,0 +1,63 @@
+# New Luck local Saju backend
+
+Free, local Python calculation. No paid service, API key, external reading website, AI model, or database is used. The English/Korean forms now calculate arbitrary supported Gregorian birth dates rather than displaying a fixed sample. Explanations are original fixed templates selected by the Day Master's element, not an AI interpretation of the full chart.
+
+## Run
+
+From the repository root, using Python 3.9 or newer:
+
+```sh
+python3 -m venv backend/.venv
+backend/.venv/bin/pip install -r backend/requirements.txt
+backend/.venv/bin/python backend/server.py
+```
+
+Open:
+
+- English: http://localhost:8001/html/homepage/en/saju/saju_%EC%82%AC%EC%A3%BC.html
+- Korean: http://localhost:8001/html/homepage/kr/saju/saju_%EC%82%AC%EC%A3%BC.html
+
+Add `?sample=1` for editable fictional prefilled details. Choose a gender setting, timezone, read/accept consent, review, then Consult the Masters. The old local static preview on port 8000 also calls this backend on port 8001. Production GitHub Pages has no backend connection and is unchanged. Do not push this local preview without a deployment design.
+
+If a minimal operating system lacks IANA timezone data, install a system timezone database before running. macOS in this workspace provides it.
+
+## Calculation conventions
+
+- Dependency: `lunar-python==1.5.0`, MIT license; upstream https://github.com/6tail/lunar-python. License included in LUNAR_LICENSE.txt.
+- Supported Gregorian birth dates: 1900-01-01 through today; no lunar-date input yet.
+- Birthplace IANA timezone is explicit. Country/province are not used to infer longitude. Multi-zone countries require the user to select the appropriate city timezone.
+- Year/month use exact solar-term boundaries evaluated at the birth instant converted to the library's fixed UTC+08 reference. This avoids treating a Korean/American local wall clock as UTC+08.
+- Day/hour use birthplace civil wall time. Day pillar changes at midnight (EightChar sect 2). The library's late-Zi hour-stem convention applies at 23:00; this can differ from schools using one 23:00 day rollover. No true solar time/longitude correction. This is an explicit prototype convention, not a claim of agreement with every Korean Saju calculator.
+- Historical offsets/DST use Python zoneinfo. Nonexistent local times are rejected. Repeated local times require the user to select first/second occurrence. Timezone/region histories should be verified before a public launch, particularly historical births.
+- Decade cycles use the library's sect 2 minute-based interval to the applicable solar term. Start is elapsed years/months/days after birth; cycle labels show its year component and retain the month/day offset. These are not SajuPlus's rounded Korean age labels.
+- Unknown time: no hour or decade timing. Year/month are omitted if they change during the local birth date. No fabricated noon hour is displayed. Day Master notes remain limited template reflections.
+- Elements count only visible stems/branches, never hidden stems or weighted strength.
+
+## Local data handling
+
+POST /api/saju accepts date/time (or null), gender setting, timezone, repeated-time selection, and affirmative consent. Nickname and country/province remain browser-side. No third-party requests. No database, browser storage, result links/QR codes or intentional file persistence. Requests/results use working memory and are not logged. Static pages/API use no-store. Editing clears results; reload discards them.
+
+Server binds only to 127.0.0.1:8001, validates Host/Origin, limits JSON size, and only serves public page/asset paths. It is a local development server, not a production deployment. No remote-phone access, authentication, TLS, public rate limiting or saved-consent records yet. The combined bilingual notice now describes this exact local processing; final operator/public policies are unfinished.
+
+## Validation
+
+```sh
+backend/.venv/bin/python -m unittest discover -s backend -v
+```
+
+Tests cover the independently observed reference pillars/cycle direction, solar year/month boundary, timezone instant normalization, DST gap/fold, unknown time including a midnight DST jump, leap day, invalid dates/times/gender/timezones, and consent. Browser checks cover real requests in both languages, both genders, multiple dates, unknown time, review/edit/reset, accordion content and consent gating. No accuracy claim beyond the stated conventions.
+
+## Required result video — local change
+
+Before revealing a successful result, the page plays the matching Korean/English approved Jangbi Cheonguk introduction (30 seconds). No skip or seek controls; Escape does not close the modal. A mute control remains. If audible autoplay is blocked, playback falls back to muted; if playback itself is blocked, a Play button appears. Hiding the page pauses the video. Failed media offers retry and does not reveal the result. Both approved sources are preserved in TransportApp; site copies were re-exported through AVFoundation to fix H.264 decoding errors and support browser playback. No paid generation was used.
+
+After video completion, the result appears and review/consult controls are hidden for the current document. Back to home goes to the locale homepage without a scroll anchor. This is a UI rule per page visit, not per-person or fraud-resistant enforcement; reloading/reopening can start a new visit. No persistent user tracking was added.
+
+Video paths: assets/media/jangbi-cheonguk-en-30s.mp4 and jangbi-cheonguk-ko-30s.mp4. Backend serves MP4 byte ranges for browser compatibility. Remote office deployment is isolated to /home/users/makeai/work/joey/saebok; no machine formatting, system packages or other services are required.
+
+
+## Office LAN test update — 2026-12-10
+
+Set `SAEBOK_LAN_BIND=192.168.123.11` for the approved nf11 installation. The process binds only 127.0.0.1 and that specific office interface on port 8001. Client addresses must be loopback or within 192.168.123.0/24; Host/Origin allowlists include the explicit office address. No 0.0.0.0 listener, public tunnel, router/firewall changes, or other-service restart.
+
+Phone on the office Wi-Fi: http://192.168.123.11:8001/html/homepage/kr/saju/saju_%EC%82%AC%EC%A3%BC.html (English uses /en/). All calculations run in the office Python process; the phone/browser only sends inputs and renders returned JSON. Health endpoint reports server hostname and access mode. This supersedes the earlier loopback-only test setup. HTTP test traffic is not encrypted; use fictional birth details. No GitHub push.

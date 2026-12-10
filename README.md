@@ -57,3 +57,9 @@ Typography update — 2026-12-10: enlarge the homepage welcome line and two-line
 Automatic playback correction — 2026-12-10: attempt audible autoplay first, automatically retry muted if browser policy blocks sound, with no click-to-start gate. The sound toggle remains available. Initial completion/Skip reveals the homepage at the top in both languages, with heading focus that does not scroll; Replay preserves the visitor’s current location. Explicit hash links still bypass the intro and reach their requested section. Logo expansion and Skip remain. No paid tools or generation used.
 
 English reading label: use “Four Pillars (Saju)” instead of “My Saju.” Korean label remains 나의 사주.
+
+## Local calculation backend — 2026-12-10
+
+The local Saju forms now call our free Python backend. Run and conventions: [backend/README.md](backend/README.md). Use http://localhost:8001 for the complete experience. Results and original bilingual template explanations are computed locally; no DeepAI or other paid/external reading service is connected. GitHub Pages deployment remains unchanged. Earlier manual prototype notes are superseded.
+
+Publication note — 2026-12-10: bilingual forms, required language-matched result videos, and backend source are ready to publish. The running calculator remains office-only. GitHub Pages displays a clear unavailable message instead of posting birth details to a nonexistent GitHub API. No public tunnel is configured.
