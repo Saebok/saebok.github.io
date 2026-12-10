@@ -36,14 +36,12 @@ The current entrance uses CSS scenery and the original generated Saebok logo. A 
 
 All Korean and English content pages must keep the brand/tagline/service notice footer at the bottom of the viewport when content is short, and after all content when a page scrolls. Use the shared flex page shell in assets/style.css. Never position the footer over content or repeat it inside a section. Preserve this rule when adding future pages.
 
-Footer branding: the first line is 새복 SAEBOK in both languages. English retains its English tagline and service notice; Korean retains its existing text. Keep the shared footer layout unchanged.
+Current identity: header and footer brand links show only the original logo artwork, which already contains 새복. Do not add adjacent 새복 or New Luck text. Preserve aria-label="새복 New Luck". Footers retain their localized tagline/service notice. Reading pages have no breadcrumbs.
 
-Brand tagline: English — “A hint of light for a brighter tomorrow.” Korean — “더 밝은 내일을 밝히는 한 줄기 빛.” Use consistently in homepage hero, footer, and page metadata.
+Brand tagline: English — “A hint of light for a brighter tomorrow.” Korean — “더 밝은 내일을 밝히는 한 줄기 빛.” Use in the homepage, footers, and metadata.
 
-Header identity in both locales: original logo image → 새복 → New Luck. Do not translate the Korean brand away or repeat New Luck twice. Footer branding is a separate rule.
+Typography: readable, larger text and a fuller composition with less empty spacing.
 
-Latest identity rule: ALL header and footer brand links in both languages use the original logo image → 새복 → New Luck. This supersedes the older footer SAEBOK rule. Remove breadcrumb rows from reading pages; retain ordinary navigation and browser history.
+## Planned entrance and sound
 
-Latest branding override: header/footer links show only the original logo artwork, which already contains 새복. Do not add adjacent 새복 or New Luck text. Keep aria-label="새복 New Luck" for accessibility.
-
-Typography preference: readable, larger body text and a fuller composition with less empty spacing. Header/footer brand is image-only; keep tagline and service notice separate.
+See [ENTRANCE_PLAN.md](ENTRANCE_PLAN.md) for the temple entrance storyboard and sonic identity. Planned: wooden tapping/ambience, a final “새복” whisper, and a short brand whisper on enabled button/link activation when sound is enabled. Include persistent mute, no stacked voices, and silent fallbacks. Existing pages have no entrance video/audio yet; the plan is not an implementation claim.
