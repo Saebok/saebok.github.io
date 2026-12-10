@@ -43,3 +43,5 @@ Brand tagline: English — “A hint of light for a brighter tomorrow.” Korean
 Header identity in both locales: original logo image → 새복 → New Luck. Do not translate the Korean brand away or repeat New Luck twice. Footer branding is a separate rule.
 
 Latest identity rule: ALL header and footer brand links in both languages use the original logo image → 새복 → New Luck. This supersedes the older footer SAEBOK rule. Remove breadcrumb rows from reading pages; retain ordinary navigation and browser history.
+
+Latest branding override: header/footer links show only the original logo artwork, which already contains 새복. Do not add adjacent 새복 or New Luck text. Keep aria-label="새복 New Luck" for accessibility.
