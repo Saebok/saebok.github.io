@@ -1,5 +1,3 @@
-# English locale — reserved
+# New Luck — English pages
 
-English is planned for a later release. No English pages are published or offered in the language selector yet.
-
-Mirror the Korean directory structure when translation begins: `index.html`, `saju/`, `fortune/`, and `compatibility/`. Use English UI text and locale-specific page filenames, with shared assets referenced from the root `assets/` folder.
+The four English pages mirror the Korean layout and use the same shared assets. Reading-page filenames follow the same bilingual naming convention across locales. The original 새복 logo remains unchanged. Language links preserve the current section.
