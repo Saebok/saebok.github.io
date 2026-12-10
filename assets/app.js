@@ -1,40 +1,41 @@
 document.addEventListener('click',event=>{for(const menu of document.querySelectorAll('.language[open]')){if(!menu.contains(event.target))menu.removeAttribute('open')}});
 document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const menu of document.querySelectorAll('.language[open]')){menu.removeAttribute('open');menu.querySelector('summary').focus()}});
 
-// One shared, approved video. No generation or AI calls occur in the browser.
 (() => {
- const video=document.querySelector('#entrance-video'); if(!video)return;
+ const video=document.querySelector('#entrance-video');if(!video)return;
  const player=document.querySelector('.entrance-player');
- const readings=document.querySelector('#readings');
- const enter=document.querySelector('.enter');
- const direct=document.querySelector('.skip-intro');
  const replay=document.querySelector('[data-replay]');
+ const skip=document.querySelector('[data-skip]');
  const sound=document.querySelector('[data-sound]');
  const status=document.querySelector('.video-status');
- const ko=document.documentElement.lang==='ko';
  const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let timeout; let run=0; let active=false;
- const text={on:ko?'소리 켜기':'Turn sound on',off:ko?'소리 끄기':'Mute sound',playing:ko?'새복으로 들어가는 중입니다.':'Entering New Luck.',paused:ko?'영상이 일시 정지되었습니다. 다시 보기를 눌러 주세요.':'Video paused. Choose Replay entrance to continue.',failed:ko?'영상을 재생하지 못했어요. 두루마리를 선택해 주세요.':'The video could not play. Please choose a scroll below.'};
- function scrollTo(element){element.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});}
- function stop(){active=false;run++;clearTimeout(timeout);video.pause();}
- function finish(){stop();player.hidden=true;replay.hidden=false;scrollTo(readings);const first=readings.querySelector('.scroll-card');first.focus({preventScroll:true});}
- async function play(event){
-  if(event)event.preventDefault();
-  if(reduced.matches&&event&&event.currentTarget===enter){finish();return;}
-  stop();const token=run;active=true;player.hidden=false;replay.hidden=false;status.textContent=text.playing;
-  video.currentTime=0;scrollTo(player);
-  // Do not leave a loading video between the visitor and the choices.
-  timeout=setTimeout(()=>{if(active){status.textContent=text.failed;finish();}},20000);
-  try{await video.play();if(token!==run)video.pause();}catch{if(token===run){status.textContent=text.failed;finish();}}
+ const background=[...document.querySelectorAll('body>header,body>main,body>footer,body>.skip')];
+ const ko=document.documentElement.lang==='ko';
+ const text={on:ko?'소리 켜기':'Turn sound on',off:ko?'소리 끄기':'Mute sound',playing:ko?'새복으로 들어가는 중입니다.':'Entering New Luck.'};
+ let active=false,run=0,timer,fadeTimer,returnFocus;
+ function reveal(immediate=false){
+  if(!active&&player.hidden)return;
+  active=false;run++;clearTimeout(timer);video.pause();player.classList.add('is-leaving');
+  const complete=()=>{player.hidden=true;player.classList.remove('is-leaving');document.body.classList.remove('intro-open');background.forEach(el=>el.inert=false);replay.hidden=false;(returnFocus||document.querySelector('.enter')).focus({preventScroll:true});};
+  clearTimeout(fadeTimer);if(immediate||reduced.matches)complete();else fadeTimer=setTimeout(complete,650);
  }
- enter.addEventListener('click',play);replay.addEventListener('click',play);
- direct.addEventListener('click',()=>{stop();player.hidden=true;replay.hidden=false;});
- document.querySelector('[data-skip]').addEventListener('click',finish);
+ async function play(){
+  clearTimeout(fadeTimer);clearTimeout(timer);const token=++run;active=true;
+  returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;
+  if(returnFocus===document.body)returnFocus=null;
+  background.forEach(el=>el.inert=true);player.hidden=false;player.classList.remove('is-leaving');document.body.classList.add('intro-open');
+  video.muted=true;sound.textContent=text.on;sound.setAttribute('aria-pressed','false');status.textContent=text.playing;
+  video.currentTime=0;skip.focus({preventScroll:true});
+  timer=setTimeout(()=>{if(active)reveal();},15000);
+  try{await video.play();if(token!==run)video.pause();}catch{if(token===run)reveal();}
+ }
+ replay.addEventListener('click',play);skip.addEventListener('click',()=>reveal());
  sound.addEventListener('click',()=>{video.muted=!video.muted;sound.setAttribute('aria-pressed',String(!video.muted));sound.textContent=video.muted?text.on:text.off;});
- video.addEventListener('ended',finish);
- video.addEventListener('error',()=>{if(active){status.textContent=text.failed;finish();}});
- video.addEventListener('playing',()=>{clearTimeout(timeout);});
- video.addEventListener('waiting',()=>{clearTimeout(timeout);timeout=setTimeout(()=>{if(active)finish();},15000);});
- document.addEventListener('visibilitychange',()=>{if(document.hidden&&active){stop();status.textContent=text.paused;}});
- window.addEventListener('pagehide',stop);
+ video.addEventListener('ended',()=>reveal());video.addEventListener('error',()=>reveal());
+ video.addEventListener('playing',()=>{clearTimeout(timer);timer=setTimeout(()=>{if(active)reveal();},Math.max(12000,(video.duration||8)*1000+4000));});
+ player.addEventListener('keydown',event=>{if(event.key==='Escape'){event.preventDefault();reveal();}if(event.key==='Tab'){const first=sound,last=skip;if(event.shiftKey&&document.activeElement===first){event.preventDefault();last.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first.focus();}}});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&active)reveal(true);});
+ window.addEventListener('pagehide',()=>{if(active)reveal(true);});
+ // Autoplay must be muted. Playback failure always reveals the usable website.
+ if(reduced.matches||window.location.hash){replay.hidden=false;}else play();
 })();
