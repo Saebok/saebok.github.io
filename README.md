@@ -35,3 +35,5 @@ The current entrance uses CSS scenery and the original generated Saebok logo. A 
 ## Shared layout rule
 
 All Korean and English content pages must keep the brand/tagline/service notice footer at the bottom of the viewport when content is short, and after all content when a page scrolls. Use the shared flex page shell in assets/style.css. Never position the footer over content or repeat it inside a section. Preserve this rule when adding future pages.
+
+English footer exception: show only the original 새복 SAEBOK brand link, pointing to the Korean homepage. Keep the full Korean footer unchanged.
