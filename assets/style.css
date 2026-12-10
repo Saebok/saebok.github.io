@@ -84,3 +84,25 @@ body.intro-open{overflow:hidden}
 .video-controls button{background:#0b1715d9;border-color:#ddbc7980;backdrop-filter:blur(8px)}
 .video-status{position:absolute;z-index:2;bottom:max(24px,env(safe-area-inset-bottom));left:20px;right:20px;margin:0;text-align:center;color:#f0e5ce;text-shadow:0 1px 6px #000;background:#08130d80;padding:8px 12px;width:fit-content;max-width:calc(100% - 40px);margin-inline:auto}
 @media(prefers-reduced-motion:reduce){.entrance-player{transition:none}}
+
+/* Sound-first entry waits for a gesture only when browser autoplay policy requires it. */
+.intro-start{position:absolute;z-index:4;top:50%;left:50%;transform:translate(-50%,-50%);max-width:calc(100% - 32px);padding:18px 24px;border:1px solid var(--gold);background:#10201deb;color:var(--ink);font:inherit;font-size:17px;cursor:pointer;box-shadow:0 0 70px #0009}
+.intro-start:focus-visible{outline:2px solid var(--gold);outline-offset:5px}
+.logo-transition{position:absolute;inset:0;z-index:5;display:grid;place-items:center;pointer-events:none;visibility:hidden;overflow:hidden}
+.logo-transition img{position:absolute;width:160px;height:auto;max-width:none;opacity:0;transform:scale(.02);filter:drop-shadow(0 0 12px #dfb96966)}
+.logo-bloom{width:80px;height:80px;border-radius:50%;background:radial-gradient(circle,#e0bd77 0%,#9d7b42 40%,#14231d 72%);opacity:0;transform:scale(.01)}
+.is-blooming .logo-transition{visibility:visible}
+.is-blooming .logo-transition img{animation:logo-swallow 1.45s cubic-bezier(.4,0,.3,1) forwards}
+.is-blooming .logo-bloom{animation:light-swallow 1.45s cubic-bezier(.4,0,.3,1) forwards}
+.is-blooming{animation:entrance-reveal 1.45s ease forwards;pointer-events:none}
+.is-blooming .video-controls,.is-blooming .video-status{opacity:0;transition:opacity .2s}
+@keyframes logo-swallow{0%{opacity:0;transform:scale(.02)}12%{opacity:1}65%{opacity:1;transform:scale(3)}88%{opacity:1;transform:scale(25)}100%{opacity:0;transform:scale(42)}}
+@keyframes light-swallow{0%{opacity:0;transform:scale(.01)}25%{opacity:.4}75%{opacity:.9;transform:scale(25)}100%{opacity:1;transform:scale(65)}}
+@keyframes entrance-reveal{0%,70%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.is-blooming,.is-blooming .logo-transition img,.is-blooming .logo-bloom{animation:none}}
+
+/* Branding uses coordinates inside the contained 16:9 footage, not the viewport. */
+.video-frame{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:min(100vw,calc(100vh * 16 / 9));width:min(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9}
+.entrance-player .video-frame video{width:100%;height:100%;object-fit:contain}
+.video-brand{position:absolute;right:0;bottom:0;width:15%;height:19%;background:#101b19;display:grid;place-items:center;pointer-events:none;z-index:1}
+.video-brand img{width:95%;height:95%;object-fit:contain;display:block}
