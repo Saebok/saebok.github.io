@@ -39,3 +39,5 @@ All Korean and English content pages must keep the brand/tagline/service notice 
 Footer branding: the first line is 새복 SAEBOK in both languages. English retains its English tagline and service notice; Korean retains its existing text. Keep the shared footer layout unchanged.
 
 Brand tagline: English — “A hint of light for a brighter tomorrow.” Korean — “더 밝은 내일을 밝히는 한 줄기 빛.” Use consistently in homepage hero, footer, and page metadata.
+
+Header identity in both locales: original logo image → 새복 → New Luck. Do not translate the Korean brand away or repeat New Luck twice. Footer branding is a separate rule.
