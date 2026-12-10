@@ -35,6 +35,7 @@
    if(chart.unknownTime)card.append(make('p',t('unknownLimit'),'field-note'));
    const detail=make('details'),summary=make('summary',t('elements'));detail.append(summary,make('p',Object.entries(chart.elements).map(([e,n])=>element(e)+' '+n).join(' · ')),make('p',t('countsHint'),'field-note'));card.append(detail);chartDetails.append(card);
   });
+  const animals=make('div',undefined,'traits-grid');data.people.forEach((chart,i)=>animals.append(window.SaebokZodiac(chart,lang==='ko',make,profiles[i].name())));result.append(animals);
   result.append(window.SaebokCompatibilityReading({data,names:profiles.map(p=>p.name()),lang,create:make,element,t}));
   chartDetails.append(window.SaebokCompatibilityDetails({data,names:profiles.map(p=>p.name()),lang,create:make,element,t}));result.append(chartDetails);
   const limits=make('details',undefined,'meaning-card');limits.append(make('summary',t('health')),make('p',t('healthText')));result.append(limits);

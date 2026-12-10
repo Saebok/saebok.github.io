@@ -4,7 +4,7 @@ Local test notice · Version local-backend-2026-12-10 · Not final terms for a p
 
 ## 1. About New Luck
 
-New Luck is a free local calculation preview inspired by traditional Saju for entertainment and reflection. Consult the Masters is an interface label, not a consultation with a human professional or spirit. Charts are calculated by lunar-python on the office server. Explanations select original fixed templates by the Day Master’s element. No AI model or external Saju website receives your entries. Before results are revealed, a required 30-second Jangbi Cheonguk introduction plays in the page language. It is a site-hosted video with no external advertising tracker. After reveal, this page does not offer another consultation; you can return home.
+New Luck is a free local calculation preview inspired by traditional Saju for entertainment and reflection. Consult the Masters is an interface label, not a consultation with a human professional or spirit. Charts are calculated by lunar-python on the office server. Explanations combine written rules using the known pillars, hidden stems, seasonal context, recurring symbols, and relationships within and between charts. No external interpretation service receives your entries. Before results are revealed, a required 30-second Jangbi Cheonguk introduction plays in the page language. It is a site-hosted video with no external advertising tracker. After reveal, this page does not offer another consultation; you can return home.
 
 ## 2. Free and voluntary participation
 
@@ -30,9 +30,9 @@ Use your own information or information you have lawful permission to provide. A
 
 Your nickname and birth country/province stay in the browser for entry and review. After consent, consultation sends birth date, birth time or unknown, gender calculation setting, birthplace timezone, repeated-time selection, and consent flag to office server nf11 (192.168.123.11:8001). The purpose is to calculate and return pillars, visible element counts, and cycles. Calculations run on that office server, not your phone or Mac. Browser/server working memory is used; no database, files, or browser storage intentionally retain requests or readings. This backend does not log access requests, inputs, or results. Browser autofill/restoration is separate. This is an office-network HTTP test, not public internet access. Use fictional details for testing while HTTPS is not enabled.
 
-## 8. Future AI processing and saved results
+## 8. Future interpretation methods and saved results
 
-Future AI processing, third-party transfers, saved results, QR links, and public access are outside this consent. Before public operation, identify the operator/contact, processing locations, retention and deletion policy, and obtain any necessary new consent.
+Future interpretation methods, third-party transfers, saved results, QR links, and public access are outside this consent. Before public operation, identify the operator/contact, processing locations, retention and deletion policy, and obtain any necessary new consent.
 
 ## 9. Availability, content, and responsibility
 
@@ -52,4 +52,4 @@ Material changes should be clearly notified and any required fresh consent obtai
 
 **Choice:** You can refuse consent, but calculation cannot continue. Uncheck consent or leave before calculation to withdraw. Editing clears the displayed result. No marketing, training, public storage or third-party transfer consent is included.
 
-**Before public operation:** Finalize the operator and real service policy; obtain new consent before adding public internet access, storage or AI processing.
+**Before public operation:** Finalize the operator and real service policy; obtain new consent before adding public internet access, storage or new interpretation methods.

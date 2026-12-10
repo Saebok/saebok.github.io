@@ -1,11 +1,11 @@
 window.SaebokTerms = {
   "en": {
-    "title": "Terms of Use & AI Entertainment Notice",
+    "title": "Terms of Use & Entertainment Notice",
     "intro": "Local test notice · Version local-backend-2026-12-10 · Not final terms for a public service.",
     "sections": [
       [
         "1. About New Luck",
-        "New Luck is a free local calculation preview inspired by traditional Saju for entertainment and reflection. Consult the Masters is an interface label, not a consultation with a human professional or spirit. Charts are calculated by lunar-python on the office server. Explanations select original fixed templates by the Day Master’s element. No AI model or external Saju website receives your entries. Before results are revealed, a required 30-second Jangbi Cheonguk introduction plays in the page language. It is a site-hosted video with no external advertising tracker. After reveal, this page does not offer another consultation; you can return home."
+        "New Luck is a free local calculation preview inspired by traditional Saju for entertainment and reflection. Consult the Masters is an interface label, not a consultation with a human professional or spirit. Charts are calculated by lunar-python on the office server. Explanations combine written rules using the known pillars, hidden stems, seasonal context, recurring symbols, and relationships within and between charts. No external interpretation service receives your entries. Before results are revealed, a required 30-second Jangbi Cheonguk introduction plays in the page language. It is a site-hosted video with no external advertising tracker. After reveal, this page does not offer another consultation; you can return home."
       ],
       [
         "2. Free and voluntary participation",
@@ -29,11 +29,11 @@ window.SaebokTerms = {
       ],
       [
         "7. Privacy and present data handling",
-        "Your nickname and birth country/province stay in the browser for entry and review. After consent, consultation sends birth date, birth time or unknown, gender calculation setting, birthplace timezone, repeated-time selection, and consent flag to office server nf11 (192.168.123.11:8001). The purpose is to calculate and return pillars, visible element counts, and cycles. Calculations run on that office server, not your phone or Mac. Browser/server working memory is used; no database, files, or browser storage intentionally retain requests or readings. This backend does not log access requests, inputs, or results. Browser autofill/restoration is separate. This is an office-network HTTP test, not public internet access. Use fictional details for testing while HTTPS is not enabled."
+        "Your nickname and birth country/province stay in the browser for entry and review. After consent, consultation sends birth date, birth time or unknown, gender calculation setting, birthplace timezone, repeated-time selection, and consent flag to office server nf11 (192.168.123.11:8001). The purpose is to calculate and return pillars, visible element counts, cycles, and optional wealth-symbol/annual/calendar themes. Calculations run on that office server, not your phone or Mac. Browser/server working memory is used; no database, files, or browser storage intentionally retain requests or readings. This backend does not log access requests, inputs, or results. Browser autofill/restoration is separate. This is an office-network HTTP test, not public internet access. Use fictional details for testing while HTTPS is not enabled."
       ],
       [
-        "8. Future AI processing and saved results",
-        "Future AI processing, third-party transfers, saved results, QR links, and public access are outside this consent. Before public operation, identify the operator/contact, processing locations, retention and deletion policy, and obtain any necessary new consent."
+        "8. Future interpretation methods and saved results",
+        "Future interpretation methods, third-party transfers, saved results, QR links, and public access are outside this consent. Before public operation, identify the operator/contact, processing locations, retention and deletion policy, and obtain any necessary new consent."
       ],
       [
         "9. Availability, content, and responsibility",
@@ -48,7 +48,7 @@ window.SaebokTerms = {
     "privacy": [
       [
         "Purpose",
-        "Review entries and calculate/display pillars, visible element counts, and cycles on the local server."
+        "Review entries and calculate/display pillars, visible element counts, cycles, and optional wealth-symbol/annual/calendar themes on the local server."
       ],
       [
         "Items",
@@ -64,17 +64,17 @@ window.SaebokTerms = {
       ],
       [
         "Before public operation",
-        "Finalize the operator and real service policy; obtain new consent before adding public internet access, storage or AI processing."
+        "Finalize the operator and real service policy; obtain new consent before adding public internet access, storage or new interpretation methods."
       ]
     ]
   },
   "ko": {
-    "title": "이용약관 및 AI 오락 콘텐츠 안내",
+    "title": "이용약관 및 오락 콘텐츠 안내",
     "intro": "로컬 테스트용 안내 · 버전 local-backend-2026-12-10 · 공개 서비스용 최종 약관이 아닙니다.",
     "sections": [
       [
         "1. 새복 서비스 소개",
-        "새복은 전통 사주에서 영감을 얻은 무료 오락 및 자기 성찰용 로컬 계산 미리보기입니다. Consult the Masters는 화면의 가상 표현이며 실제 전문가나 신령의 상담을 뜻하지 않습니다. 명식은 사무실 서버의 lunar-python 라이브러리로 계산하고, 해설은 일간 오행에 따라 자체 작성한 정해진 문구를 선택합니다. AI 모델이나 외부 사주 사이트에 정보를 보내지 않습니다. 결과를 보기 전에 선택한 언어의 장비천국 소개 영상 30초를 시청합니다. 영상은 이 사이트의 파일로 재생되며 외부 광고 추적 서비스를 사용하지 않습니다. 결과 공개 후 현재 페이지에서는 재상담을 제공하지 않으며 홈으로 돌아갈 수 있습니다."
+        "새복은 전통 사주에서 영감을 얻은 무료 오락 및 자기 성찰용 로컬 계산 미리보기입니다. Consult the Masters는 화면의 가상 표현이며 실제 전문가나 신령의 상담을 뜻하지 않습니다. 명식은 사무실 서버의 lunar-python 라이브러리로 계산하고, 해설은 확인된 네 기둥·지장간·계절·반복 상징과 명식 내부 및 두 명식 사이의 관계를 자체 작성한 규칙으로 함께 읽습니다. 외부 풀이 서비스에 정보를 보내지 않습니다. 결과를 보기 전에 선택한 언어의 장비천국 소개 영상 30초를 시청합니다. 영상은 이 사이트의 파일로 재생되며 외부 광고 추적 서비스를 사용하지 않습니다. 결과 공개 후 현재 페이지에서는 재상담을 제공하지 않으며 홈으로 돌아갈 수 있습니다."
       ],
       [
         "2. 무료 이용과 자발적 참여",
@@ -98,11 +98,11 @@ window.SaebokTerms = {
       ],
       [
         "7. 개인정보와 현재 처리 방식",
-        "이름/별명과 출생 국가·지역은 브라우저에서 입력과 검토에만 사용됩니다. 동의 후 상담하기를 누르면 생년월일, 출생 시간 또는 모름, 성별 계산 설정, 출생지 시간대, 반복 시각 선택과 동의 표시를 사무실 서버 nf11(192.168.123.11:8001)로 전송합니다. 목적은 명식·오행 개수·대운 계산과 결과 반환입니다. 계산은 휴대폰이나 Mac이 아니라 해당 사무실 서버에서 수행합니다. 브라우저와 서버는 요청과 결과를 처리 중 메모리에서만 사용하며 DB·파일·브라우저 저장소에 의도적으로 저장하지 않습니다. 이 서버는 접속 요청·입력·결과 로그를 기록하지 않습니다. 브라우저 자체 자동완성·복원은 별도 동작할 수 있습니다. 현재는 사무실 네트워크의 HTTP 테스트이며 인터넷에 공개하지 않습니다. HTTPS가 없는 사무실 테스트에서는 가상 정보를 권장합니다."
+        "이름/별명과 출생 국가·지역은 브라우저에서 입력과 검토에만 사용됩니다. 동의 후 상담하기를 누르면 생년월일, 출생 시간 또는 모름, 성별 계산 설정, 출생지 시간대, 반복 시각 선택과 동의 표시를 사무실 서버 nf11(192.168.123.11:8001)로 전송합니다. 목적은 명식·오행 개수·대운 및 선택한 재물 상징·연도별 테마·전통 달력 후보 계산과 결과 반환입니다. 계산은 휴대폰이나 Mac이 아니라 해당 사무실 서버에서 수행합니다. 브라우저와 서버는 요청과 결과를 처리 중 메모리에서만 사용하며 DB·파일·브라우저 저장소에 의도적으로 저장하지 않습니다. 이 서버는 접속 요청·입력·결과 로그를 기록하지 않습니다. 브라우저 자체 자동완성·복원은 별도 동작할 수 있습니다. 현재는 사무실 네트워크의 HTTP 테스트이며 인터넷에 공개하지 않습니다. HTTPS가 없는 사무실 테스트에서는 가상 정보를 권장합니다."
       ],
       [
-        "8. 향후 AI 처리와 결과 저장",
-        "향후 AI 처리, 외부 서비스 전송, 결과 저장, QR 링크, 공개 인터넷 접속은 현재 동의에 포함되지 않습니다. 공개 서비스 전에 운영자·연락처·실제 처리 장소·보유 기간·삭제 절차와 필요한 별도 동의를 정해야 합니다."
+        "8. 향후 해석 방식 변경와 결과 저장",
+        "향후 해석 방식 변경, 외부 서비스 전송, 결과 저장, QR 링크, 공개 인터넷 접속은 현재 동의에 포함되지 않습니다. 공개 서비스 전에 운영자·연락처·실제 처리 장소·보유 기간·삭제 절차와 필요한 별도 동의를 정해야 합니다."
       ],
       [
         "9. 서비스 제공과 책임",
@@ -117,7 +117,7 @@ window.SaebokTerms = {
     "privacy": [
       [
         "목적",
-        "현재 페이지에서 입력 정보를 검토하고 로컬 서버에서 명식·오행 개수·대운을 계산하여 표시합니다."
+        "현재 페이지에서 입력 정보를 검토하고 로컬 서버에서 명식·오행 개수·대운 및 선택한 재물 상징·연도별 테마·전통 달력 후보을 계산하여 표시합니다."
       ],
       [
         "항목",
@@ -133,7 +133,7 @@ window.SaebokTerms = {
       ],
       [
         "공개 서비스 전",
-        "운영자와 실제 서비스 정책을 정하고 공개 인터넷 접속·저장·AI 처리 등을 추가하면 안내와 동의를 새로 받아야 합니다."
+        "운영자와 실제 서비스 정책을 정하고 공개 인터넷 접속·저장·새로운 해석 방식 등을 추가하면 안내와 동의를 새로 받아야 합니다."
       ]
     ]
   }

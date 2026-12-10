@@ -2,6 +2,7 @@
 from datetime import date, datetime, timezone
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 from lunar_python import Solar
+from chart_features import analyze
 
 STEMS = '甲乙丙丁戊己庚辛壬癸'
 BRANCHES = '子丑寅卯辰巳午未申酉戌亥'
@@ -112,7 +113,7 @@ def calculate(payload):
         cycles = {'forward': yun.isForward(), 'start': {'years': yun.getStartYear(), 'months': yun.getStartMonth(), 'days': yun.getStartDay()},
                   'items': [{'offsetYears': yun.getStartYear() + 10*i, 'pillar': pillar(item.getGanZhi())}
                             for i, item in enumerate(yun.getDaYun(11)[1:])]}
-    return {'pillars': pillars, 'elements': counts, 'symbolCount': sum(counts.values()), 'cycles': cycles,
+    return {'interpretation': analyze(pillars), 'pillars': pillars, 'elements': counts, 'symbolCount': sum(counts.values()), 'cycles': cycles,
             'unknownTime': unknown, 'uncertainPillars': uncertain,
             'method': {'engine': 'lunar-python 1.5.0', 'timezone': zone_name,
                        'utcOffset': aware.strftime('%z'), 'calendar': 'Gregorian',

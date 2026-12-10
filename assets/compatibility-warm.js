@@ -75,7 +75,7 @@
   癸:{en:'Could I take a little time to think and agree when we will talk again?',ko:'조금 생각할 시간을 갖고 언제 다시 이야기할지 정해도 될까?'}
  };
  window.SaebokCoupleModel=(data,names,lang)=>{
-  const profiles=data.people.map((chart,index)=>{const stem=chart.pillars.day.stem;return {name:names[index],stem,mode:families[stem],words:portraits[stem][lang],request:requests[stem][lang]};});
+  const profiles=data.people.map((chart,index)=>{const stem=chart.pillars.day.stem;return {name:names[index],chart,stem,mode:families[stem],words:portraits[stem][lang],request:requests[stem][lang]};});
   profiles.sort((a,b)=>order.indexOf(a.mode)-order.indexOf(b.mode)||'甲乙丙丁戊己庚辛壬癸'.indexOf(a.stem)-'甲乙丙丁戊己庚辛壬癸'.indexOf(b.stem)||a.name.localeCompare(b.name));
   const [a,b]=profiles,key=a.mode+':'+b.mode,copy=rules[key][lang];
   const fill=text=>text.replace(/\{([ab])\}/g,(_,role)=>role==='a'?a.name:b.name);
@@ -83,7 +83,8 @@
  };
  window.SaebokCompatibilityReading=({data,names,lang,create:el})=>{
   const ko=lang==='ko',c=data.comparison,out=document.createDocumentFragment(),model=window.SaebokCoupleModel(data,names,lang),{a,b}=model;
-  const section=(title,paragraphs=[])=>{const card=el('section',undefined,'meaning-card relationship-reading');card.append(el('h3',title));paragraphs.forEach(text=>card.append(el('p',text)));out.append(card);return card;};
+  const cards=[];
+  const section=(title,paragraphs=[])=>{const card=el('section',undefined,'meaning-card relationship-reading');card.append(el('h3',title));paragraphs.forEach(text=>card.append(el('p',text)));out.append(card);cards.push(card);return card;};
   const exchange=(card,title,text)=>card.append(el('h4',title),el('p',text));
   let attraction;
   if(c.dayStemRelation==='combination')attraction=ko?'이 궁합에서 살펴볼 끌림은 서로 다른 방식이 만나 함께할 이유를 발견하는 모습이에요. 같은 취향을 찾는 순간뿐 아니라, 상대의 방식이 나의 시야를 넓혀 주는 순간에도 관심이 자랄 수 있습니다. 두 사람이 실제로 반갑게 느꼈던 차이가 있는지 함께 떠올려 보세요.':'One possible thread of attraction in this reading is finding a shared purpose through different approaches. Interest may grow through a difference that broadens your view, as well as through a preference you share. Think together about a difference that has genuinely felt welcome.';
@@ -132,6 +133,8 @@
    ko?'이번 주에는 '+b.name+'님이 '+a.name+'님에게 “어떤 순간에 이해받았다고 느꼈어?”라고 묻고, '+a.name+'님도 같은 질문을 '+b.name+'님에게 건네 보세요. 각자 고마웠던 장면 하나와 다음 주에 바라는 배려 하나를 나누고, 함께 시도할 작은 행동을 골라 보세요.':'This week, '+b.name+' can ask '+a.name+', “When did you feel understood by me?” Then '+a.name+' can ask '+b.name+' the same question. Each share one appreciated moment and one consideration you would welcome next week, then choose a small action to try together.',
    ko?'짧은 안부나 함께 웃자고 건넨 말에도 서로 반응해 보세요. 바쁜 날에는 다시 관심을 나눌 시간을 정할 수 있어요. 예전에 잘 맞았던 방식도 지금의 두 사람에게 여전히 편한지 가끔 확인해 주세요. 명식이 관계의 길이를 정하는 것은 아니며, 이 실천도 두 사람이 함께 원하고 선택할 때 의미가 있습니다.':'Respond to small invitations to connect, and name a time to return when you are busy. Check whether a routine that once felt good still works for both of you. A chart does not set the length of a relationship; these practices matter as choices you make together.'
   ]);
+  const context=window.SaebokChartStory?.couple(model,lang);
+  if(context)context.forEach((text,i)=>cards[i].append(el('p',text)));
   return out;
  };
 })();

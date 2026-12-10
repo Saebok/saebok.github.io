@@ -10,6 +10,7 @@ from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from urllib.parse import urlsplit, unquote
 from calculator import calculate, InvalidInput
 from compatibility import calculate_compatibility, ProfileInputError
+from fortune import calculate_fortune
 
 ROOT = Path(__file__).resolve().parents[1]
 LAN_BIND = os.environ.get('SAEBOK_LAN_BIND', '')
@@ -52,13 +53,13 @@ class Handler(SimpleHTTPRequestHandler):
         self.send_response(204);self.send_header('Access-Control-Allow-Methods','POST, OPTIONS');self.send_header('Access-Control-Allow-Headers','Content-Type');self.end_headers()
     def do_POST(self):
         if not self.permitted():return self.json_response(403,{'error':'origin_rejected'})
-        if self.path not in ('/api/saju','/api/compatibility'):return self.json_response(404,{'error':'not_found'})
+        if self.path not in ('/api/saju','/api/compatibility','/api/fortune'):return self.json_response(404,{'error':'not_found'})
         if self.headers.get_content_type()!='application/json':return self.json_response(415,{'error':'json_required'})
         try:
             length=int(self.headers.get('Content-Length','0'))
             if length<=0 or length>8192:return self.json_response(413,{'error':'invalid_size'})
             payload=json.loads(self.rfile.read(length))
-            result=calculate_compatibility(payload) if self.path == "/api/compatibility" else calculate(payload)
+            result=calculate_compatibility(payload) if self.path == "/api/compatibility" else calculate_fortune(payload) if self.path == "/api/fortune" else calculate(payload)
         except ProfileInputError as e:return self.json_response(400,{'error':e.code,'person':e.person})
         except InvalidInput as e:return self.json_response(400,{'error':e.code})
         except (ValueError,UnicodeError):return self.json_response(400,{'error':'invalid_json'})

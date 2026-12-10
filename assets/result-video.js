@@ -18,7 +18,7 @@
    const start=document.createElement('button');start.type='button';start.hidden=true;start.textContent=ko?'영상 재생':'Play video';
    const sound=document.createElement('button');sound.type='button';
    const progress=document.createElement('progress');progress.max=30;progress.value=0;progress.setAttribute('aria-label',ko?'영상 재생 진행률':'Video playback progress');
-   function syncSound(){sound.textContent=video.muted?(ko?'소리 켜기':'Turn sound on'):(ko?'소리 끄기':'Mute sound');sound.setAttribute('aria-pressed',String(!video.muted));}
+   function syncSound(){const label=video.muted?(ko?'소리 켜기':'Turn sound on'):(ko?'소리 끄기':'Mute sound');sound.textContent=video.muted?'🔇':'🔊';sound.setAttribute('aria-label',label);sound.title=label;sound.classList.add('sound-toggle');sound.setAttribute('aria-pressed',String(!video.muted));}
    let furthest=0,finished=false,failed=false,mediaRun=0;
    function loading(){status.textContent=ko?'영상을 불러오고 있습니다…':'Loading video…';}
    async function play(){

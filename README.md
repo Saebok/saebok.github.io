@@ -1,67 +1,54 @@
-# 새복 · Saebok
+# 새복 · Saebok / New Luck
 
-Korean and English, free fortune-reading interface. Static introductory pages only; no personal information is collected and no AI readings are generated yet.
+Korean and English traditional Saju readings with calculated charts and written interpretation rules. Three scrolls: Four Pillars (Saju), Compatibility, and Wealth & Fortune. No paid or external interpretation service is connected.
 
-## File organization
+GitHub Pages hosts the static interface. The calculator runs on the office server; public reading pages show the localized availability fallback until a public backend is separately configured. Do not expose the office development server directly. Birth inputs and results are processed in working memory, without intentional database/file/browser-storage retention or request logging. Nicknames remain in the browser.
+
+## Files and previews
 
 ```text
-index.html                         # GitHub Pages entry → Korean homepage
-html/
-  homepage/
-    kr/
-      index.html                   # Korean entrance + three scroll choices
-      saju/
-        saju_사주.html
-      fortune/
-        fortune_운세.html
-      compatibility/
-        compatibility_궁합.html
-    en/
-      index.html + three sections  # Matching English pages
-assets/
-  logo.png                         # Shared original Saebok logo
-  favicon.svg
-  style.css
-  app.js
-.nojekyll
+index.html                         # public entry → Korean homepage
+html/homepage/kr/                  # Korean homepage and three reading directories
+html/homepage/en/                  # matching English pages
+assets/                           # shared logo, styles, scripts, fonts and media
+backend/                          # private runtime source; HTTP serving is blocked
+legal/                            # office-test terms/privacy drafts
 ```
 
-Each reading section owns its future pages under its own directory. Keep page filenames English first, underscore, then Korean (for example `saju_사주.html`); keep `index.html` as the conventional homepage entry. English mirrors the Korean section layout and uses New Luck as its brand name. Use relative paths for navigation and shared assets; do not duplicate logos or styles into every locale. Keep a future backend outside this static publishing repository.
+Keep page filenames English first, underscore, then Korean, such as `saju_사주.html`. Keep `index.html` as the homepage convention. Use relative links and shared assets. Backend runtime environments, credentials, results, and database files must never be committed.
 
-Preview: `python3 -m http.server 8000` from this directory, then open `http://localhost:8000`. GitHub Pages publishes `main` from the repository root. Keep the root entry page so `https://saebok.github.io` resolves correctly.
+For the complete office experience use `http://192.168.123.11:8001` on the office network. A pre-existing private SSH tunnel makes `http://localhost:8001` available on the development Mac. Static-only preview: `python3 -m http.server 8000`. Backend operation and calculation conventions: [backend/README.md](backend/README.md).
 
-The current entrance uses CSS scenery and the original generated Saebok logo. A cinematic walk-in video and private backend/database/local AI are future work. No secrets, consultations, or database files belong in this repository. Korean and English are active in the language selector; switching preserves the current section.
+GitHub Pages publishes `main` from the repository root. A GitHub push does not expose or replace the office backend.
 
-## Shared layout rule
+## Interpretations
 
-All Korean and English content pages must keep the brand/tagline/service notice footer at the bottom of the viewport when content is short, and after all content when a page scrolls. Use the shared flex page shell in assets/style.css. Never position the footer over content or repeat it inside a section. Preserve this rule when adding future pages.
+The known year/month/day/hour pillars contribute visible and hidden stem relationships, month-branch season, recurring visible symbols, stem polarity and internal stem/branch links. Saju and wealth prose use this shared model; compatibility combines both partners' contextual layers with existing cross-chart calculations. Annual/decade paragraphs connect the period to the natal chart. Unknown positions stay unknown.
 
-Current identity: header and footer brand links show only the original logo artwork, which already contains 새복. Do not add adjacent 새복 or New Luck text. Preserve aria-label="새복 New Luck". Footers retain their localized tagline/service notice. Reading pages have no breadcrumbs.
+Written rules remain bounded: matching chart features can share text, a nickname does not change a reading, and a time change within the same calculated pillar may produce the same result. This is not a weighted strength/useful-god analysis, validated personality or relationship assessment, or future prediction. Health explanations do not infer illness from a chart.
 
-Brand tagline: English — “A hint of light for a brighter tomorrow.” Korean — “더 밝은 내일을 밝히는 한 줄기 빛.” Use in the homepage, footers, and metadata.
+Wealth & Fortune includes all topics in one report. Its limited 45-day traditional calendar uses almanac activity listings and excludes clashes with all known natal branches. It does not select profitable investment dates or establish legal/business outcomes.
 
-Typography: readable, larger text and a fuller composition with less empty spacing.
+## Shared layout and identity
 
-## Planned entrance and sound
+Preserve responsive Korean/English layouts and the original image-only header/footer logo. Do not add adjacent 새복 or New Luck lettering; retain `aria-label="새복 New Luck"`. Keep footers at the viewport bottom on short pages and after content on longer pages; never overlay content. Reading pages have no breadcrumbs.
 
-See [ENTRANCE_PLAN.md](ENTRANCE_PLAN.md) for the temple entrance storyboard and sonic identity. Planned: wooden tapping/ambience, a final “새복” whisper, and a short brand whisper on enabled button/link activation when sound is enabled. Include persistent mute, no stacked voices, and silent fallbacks. Existing pages have no entrance video/audio yet; the plan is not an implementation claim.
+Taglines: English — “A hint of light for a brighter tomorrow.” Korean — “더 밝은 내일을 밝히는 한 줄기 빛.”
 
-Entrance video update: both homepages play the same approved local eight-second clip after Enter. Includes skip, replay, opt-in sound, reduced-motion bypass, and silent failure fallback. Original aspect ratio is preserved on phones. The export watermark is retained. Separate 새복 whisper audio is not implemented.
+English display type uses self-hosted SIL OFL Caveat; Korean typography and readable body type are preserved. Use generous readable text, touch targets, and space between cards.
 
-Opening overlay update — 2026-12-10: both homepages automatically play the approved video muted in a fixed fullscreen overlay above the existing page. Completion or Skip fades the overlay away over 650 ms, revealing the page at its existing position. Escape also skips, Replay reopens the overlay, and background controls are inert while it plays. Reduced-motion users and direct hash links bypass automatic playback. Playback failure/timeout reveals the usable page. Keep the original frame intact (contain, including watermark); letterboxing may occur on portrait screens. This supersedes the prior inline, Enter-to-play video layout.
+## Video and music
 
-Current entrance update — 2026-12-10: default video sound on with visible mute; if the browser blocks audible autoplay, show a localized tap-to-start button. Skip or completion triggers the original logo expanding from the center and fading to the homepage (reduced motion bypasses it). A separate local-code brand plate is anchored to the bottom-right of the actual contained 16:9 video frame, so its location follows orientation/letterboxing; the original video file is unchanged. No new media generation or paid services were used. Never incur paid services or generation credits without explicit advance cost approval.
+The approved eight-second entrance overlays the homepage, with a speaker icon, localized Skip intro, Replay, logo expansion and reduced-motion/error fallbacks. It attempts audible autoplay and retries muted if blocked by browser policy. Language selection is on the homepage, outside the video; switching locale skips the entrance for that arrival and preserves the landing/scroll section.
 
-Typography update — 2026-12-10: enlarge the homepage welcome line and two-line introduction in both languages. Use the free, self-hosted SIL OFL Caveat font for English display headings and intro copy, preserving Korean typography and readable sans-serif explanations/controls. No paid font service.
+Each result follows the required 30-second language-matched, site-hosted Jangbi Cheonguk clip. No result-video skip or language selector. After reveal, the page offers Back to home rather than another consultation. Reloading/new visits are not a persistent per-person restriction.
 
-Automatic playback correction — 2026-12-10: attempt audible autoplay first, automatically retry muted if browser policy blocks sound, with no click-to-start gate. The sound toggle remains available. Initial completion/Skip reveals the homepage at the top in both languages, with heading focus that does not scroll; Replay preserves the visitor’s current location. Explicit hash links still bypass the intro and reach their requested section. Logo expansion and Skip remain. No paid tools or generation used.
+Joseon Temple by Audionary loops quietly with a separate speaker control and footer credit. Playback can require a user gesture. It pauses during entrance/result videos and while the tab is hidden. License/source notes: [media README](assets/media/README.md). Separate 새복 whisper audio is not implemented. No new paid media generation was performed.
 
-English reading label: use “Four Pillars (Saju)” instead of “My Saju.” Korean label remains 나의 사주.
+Never incur paid services, subscriptions, or generation credits without explicit advance approval of the exact cost/consumption. See [project instructions](AGENTS.md).
 
-## Local calculation backend — 2026-12-10
+## Verification
 
-The local Saju forms now call our free Python backend. Run and conventions: [backend/README.md](backend/README.md). Use http://localhost:8001 for the complete experience. Results and original bilingual template explanations are computed locally; no DeepAI or other paid/external reading service is connected. GitHub Pages deployment remains unchanged. Earlier manual prototype notes are superseded.
+Python checks: `backend/.venv/bin/python -m unittest discover -s backend -q`.
 
-Publication note — 2026-12-10: bilingual forms, required language-matched result videos, and backend source are ready to publish. The running calculator remains office-only. GitHub Pages displays a clear unavailable message instead of posting birth details to a nonexistent GitHub API. No public tunnel is configured.
-
-Availability fallback — 2026-12-10: English/Korean coming-soon pages include the matching site-hosted Jangbi Cheonguk video and a locale home link. Planned Fortune/Compatibility buttons and legacy page URLs route there. Public GitHub Saju pages route there while no public backend is configured; office Saju requests route there on connectivity/server failures, while input-validation errors remain on the form. A custom GitHub 404 handles missing public pages. A completely unreachable office host cannot serve its own fallback; use the public site when outside the office.
+Node checks: `node backend/test_compatibility_copy.js`, `node backend/test_wealth_copy.js`, and `node backend/test_zodiac_copy.js`. `backend/test_whole_chart_copy.js` accepts JSON fixtures generated with the local calculator; it checks changes with a fixed Day Master, partner-order invariance and missing birth information. Keep generated fixture inputs outside the repository and use fictional details.
