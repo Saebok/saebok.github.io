@@ -2,6 +2,8 @@
 (() => {
  const get=id=>document.getElementById(id),ko=document.documentElement.lang==='ko';
  const form=get('birth-details');if(!form)return;
+ const unavailable=()=>location.assign('../status/coming-soon_준비중.html');
+ if(location.hostname==='saebok.github.io'){location.replace('../status/coming-soon_준비중.html');return;}
  const zones=get('birth-timezone'),country=get('birth-country'),status=get('consult-status'),result=get('live-reading'),button=document.querySelector('.consult-button');
  const occurrence=get('time-occurrence'),occurrenceField=get('time-occurrence-field');
  function resetOccurrence(){occurrenceField.hidden=true;occurrence.disabled=true;occurrence.required=false;occurrence.value='';}
@@ -78,7 +80,7 @@
   button.disabled=true;button.setAttribute('aria-busy','true');result.hidden=true;status.hidden=false;status.textContent=ko?'당신의 명식을 계산하고 있어요…':'Calculating your Four Pillars…';
   const local=['localhost','127.0.0.1'].includes(location.hostname);
   const endpoint=local&&location.port==='8000'?location.protocol+'//'+location.hostname+':8001/api/saju':'/api/saju';
-  try{if(location.hostname==='saebok.github.io')throw new Error(ko?'공개 사이트의 계산 서버 연결은 아직 준비 중입니다. 사무실 Wi-Fi에서 사무실 테스트 페이지를 이용해 주세요.':'The public calculation connection is not ready yet. Use the office test page while connected to office Wi-Fi.');const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:controller.signal,body:JSON.stringify({birthDate:get('birth-date').value,birthTime:get('unknown-time').checked?null:get('birth-time').value,gender:get('birth-gender').value,timezone:zones.value,timeOccurrence:occurrence.value||'reject',consent:true})});const data=await response.json();if(id!==requestId)return;if(data.error==='ambiguous_time'){
+  try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:controller.signal,body:JSON.stringify({birthDate:get('birth-date').value,birthTime:get('unknown-time').checked?null:get('birth-time').value,gender:get('birth-gender').value,timezone:zones.value,timeOccurrence:occurrence.value||'reject',consent:true})});if(response.status>=500||response.status===404){unavailable();return;}const data=await response.json();if(id!==requestId)return;if(data.error==='ambiguous_time'){
    document.querySelector('.edit-details').click();
    occurrenceField.hidden=false;occurrence.disabled=false;occurrence.required=true;occurrence.value='';
    let hint=get('time-occurrence-hint');if(!hint){hint=node('p',undefined,'field-note');hint.id='time-occurrence-hint';hint.setAttribute('role','status');occurrenceField.prepend(hint);occurrence.setAttribute('aria-describedby',hint.id);}
@@ -89,7 +91,7 @@
   completed=true;render(data);document.querySelector('#birth-review').hidden=true;
   const home=node('a',ko?'홈으로 돌아가기':'Back to home','result-home');home.href='../index.html';result.append(home);
   status.textContent='';status.hidden=true;
-  }catch(error){if(id!==requestId)return;status.textContent=error instanceof TypeError||error.name==='AbortError'?(ko?'계산 서버에 연결할 수 없습니다. 사무실 Wi-Fi 연결을 확인하고 다시 시도해 주세요.':'The calculation server is unavailable. Check your office Wi-Fi connection and try again.'):error.message;
+  }catch(error){if(id!==requestId)return;if(error instanceof TypeError||error instanceof SyntaxError||error.name==='AbortError'){unavailable();return;}status.textContent=error instanceof TypeError||error.name==='AbortError'?(ko?'계산 서버에 연결할 수 없습니다. 사무실 Wi-Fi 연결을 확인하고 다시 시도해 주세요.':'The calculation server is unavailable. Check your office Wi-Fi connection and try again.'):error.message;
   }finally{clearTimeout(timer);if(id===requestId){button.disabled=completed;button.removeAttribute('aria-busy');controller=null;}}
  });
 })();
