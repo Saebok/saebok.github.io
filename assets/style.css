@@ -62,3 +62,14 @@ footer p{font-size:15px}footer small{font-size:12px}
  .reading-panel{padding-inline:18px}.language summary{font-size:13px}
  footer p{font-size:14px}footer small{font-size:11px}
 }
+
+/* Entrance footage stays intact: contain rather than crop its composition. */
+[hidden]{display:none!important}
+.entrance-player{width:min(1120px,100%);margin:0 auto;padding:24px 24px 12px;scroll-margin-top:20px}
+.entrance-player video{display:block;width:100%;height:auto;max-height:80svh;aspect-ratio:16/9;object-fit:contain;background:#080e0c;border:1px solid var(--line)}
+.video-controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:14px}
+.video-controls button,.replay{font:inherit;font-size:14px;line-height:1.5;min-height:44px;padding:11px 18px;color:var(--gold);border:1px solid var(--line);background:#18251d;cursor:pointer}
+.video-controls button:focus-visible,.replay:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.video-status{font-size:13px;color:var(--muted);margin:12px 0}
+.replay{margin:0 auto 30px}.video-controls button:hover,.replay:hover{background:#253728}
+@media(max-width:700px){.entrance-player{padding:12px}.video-controls button{font-size:13px;padding:10px 12px}}

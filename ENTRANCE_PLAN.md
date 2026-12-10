@@ -62,3 +62,7 @@ Maintain phones, narrow/foldable screens, tablets, and desktop layouts. Supply p
 ## Remaining production choices
 
 Approve the shrine stills/storyboard, animation versus video execution, and whisper voice/performance after previews. Decide whether full cross-document whisper playback warrants a persistent app shell. The experience direction is documented; these production details are not yet finalized.
+
+## Implemented video milestone — 2026-12-10
+
+The existing approved 8-second HeyGen video is now stored at assets/media/temple-entrance-v1.mp4 and wired into both homepages. Playback starts on Enter, muted by default; skip/replay/sound controls and completion navigation are implemented. The original 16:9 image is contained rather than cropped on phones, and the watermark is retained. Browser checks passed at 280, 390, 768, and 1440 px in both locales; replay, mute/unmute, skip, and natural completion were verified. This supersedes the earlier claim that no entrance video has been produced. Separate whisper/audio stems, final-frame overlay composition, and an immersive persistent animation shell remain future work.

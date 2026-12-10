@@ -45,3 +45,5 @@ Typography: readable, larger text and a fuller composition with less empty spaci
 ## Planned entrance and sound
 
 See [ENTRANCE_PLAN.md](ENTRANCE_PLAN.md) for the temple entrance storyboard and sonic identity. Planned: wooden tapping/ambience, a final “새복” whisper, and a short brand whisper on enabled button/link activation when sound is enabled. Include persistent mute, no stacked voices, and silent fallbacks. Existing pages have no entrance video/audio yet; the plan is not an implementation claim.
+
+Entrance video update: both homepages play the same approved local eight-second clip after Enter. Includes skip, replay, opt-in sound, reduced-motion bypass, and silent failure fallback. Original aspect ratio is preserved on phones. The export watermark is retained. Separate 새복 whisper audio is not implemented.
