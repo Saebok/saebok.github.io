@@ -27,20 +27,20 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const me
  const background=[...document.querySelectorAll('body>header,body>main,body>footer,body>.skip')];
  const ko=document.documentElement.lang==='ko';
  const text={on:ko?'소리 켜기':'Turn sound on',off:ko?'소리 끄기':'Mute sound',playing:ko?'새복으로 들어가는 중입니다.':'Entering New Luck.',silent:ko?'자동 재생 중입니다. 소리 켜기로 사운드를 들을 수 있어요.':'Playing automatically. Turn sound on to hear the entrance.'};
- let active=false,leaving=false,run=0,timer,fadeTimer,returnFocus,resetToTop=false;
+ let active=false,leaving=false,run=0,timer,fadeTimer,whisperTimer,returnFocus,resetToTop=false;
  function syncSound(){const label=video.muted?text.on:text.off;sound.textContent=video.muted?'🔇':'🔊';sound.setAttribute('aria-label',label);sound.title=label;sound.classList.add('sound-toggle');sound.setAttribute('aria-pressed',String(!video.muted));}
  function top(){window.scrollTo({top:0,left:0,behavior:'instant'});}
  function complete(){
-  player.hidden=true;player.classList.remove('is-blooming');leaving=false;document.body.classList.remove('intro-open');background.forEach(el=>el.inert=false);replay.hidden=false;window.SaebokSound?.playBrand();
+  player.hidden=true;player.classList.remove('is-blooming');leaving=false;document.body.classList.remove('intro-open');background.forEach(el=>el.inert=false);replay.hidden=false;
   if(resetToTop){const heading=document.querySelector('.hero h1');heading.setAttribute('tabindex','-1');heading.focus({preventScroll:true});top();requestAnimationFrame(top);}
   else (returnFocus||document.querySelector('.enter')).focus({preventScroll:true});
  }
  function reveal(immediate=false){
   if(player.hidden)return;
   if(leaving&&!immediate)return;
-  active=false;run++;clearTimeout(timer);clearTimeout(fadeTimer);video.pause();
+  active=false;run++;clearTimeout(timer);clearTimeout(fadeTimer);clearTimeout(whisperTimer);video.pause();
   if(immediate||reduced.matches){complete();return;}
-  leaving=true;player.classList.add('is-blooming');fadeTimer=setTimeout(complete,1450);
+  leaving=true;player.classList.add('is-blooming');whisperTimer=setTimeout(()=>window.SaebokSound?.playBrand({entranceReveal:true}),1100);fadeTimer=setTimeout(complete,1450);
  }
  async function attempt(token){
   clearTimeout(timer);timer=setTimeout(()=>{if(active)reveal();},15000);
@@ -56,7 +56,7 @@ document.addEventListener('keydown',event=>{if(event.key==='Escape')for(const me
   }
  }
  function play(initial=false){
-  clearTimeout(fadeTimer);clearTimeout(timer);const token=++run;active=true;leaving=false;resetToTop=initial;if(initial)top();
+  clearTimeout(fadeTimer);clearTimeout(whisperTimer);clearTimeout(timer);const token=++run;active=true;leaving=false;resetToTop=initial;if(initial)top();
   returnFocus=document.activeElement instanceof HTMLElement?document.activeElement:null;if(returnFocus===document.body)returnFocus=null;
   background.forEach(el=>el.inert=true);player.hidden=false;player.classList.remove('is-blooming');document.body.classList.add('intro-open');
   video.muted=Boolean(window.SaebokSound?.muted);syncSound();status.textContent=text.playing;video.currentTime=0;skip.focus({preventScroll:true});attempt(token);

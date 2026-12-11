@@ -6,7 +6,7 @@ Updated: 2026-12-11. The following current behavior supersedes the historical pr
 
 - Both homepages use the approved eight-second temple video, localized Skip intro, speaker icon, replay and expanding-logo transition.
 - Attempt audible autoplay, then retry muted if browser policy requires it. Never block navigation on audio failure.
-- Play the original approved Soft 새복 recording only as the logo transition finishes and the landing page appears, at 80% player volume. Respect shared mute. No click, link, form, language, or result-video whispers.
+- Play the original approved Soft 새복 recording only near the end of the logo transition, starting 350 ms before the landing page appears, at 80% player volume. Respect shared mute. No click, link, form, language, or result-video whispers.
 - Background music pauses during videos and ducks during the reveal whisper. Hidden tabs stop the whisper.
 - Language selection stays outside videos. Switching language skips another entrance for that arrival.
 - Reduced motion, failed media, skip and replay must leave the homepage usable. Keep existing responsive layouts and image-only logos.

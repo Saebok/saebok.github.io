@@ -58,3 +58,5 @@ Node checks: `node backend/test_compatibility_copy.js`, `node backend/test_wealt
 Added Fortune pillar/element visuals and Compatibility connection-pattern/paired-element visuals without removing existing readings. Connection counts are symbolic chart links, not a compatibility percentage. The original Soft whisper now plays only at the entrance logo-to-landing reveal, at 80% with shared mute; clicks are silent.
 
 Public HTTPS backend preparation and launch gates: [DEPLOYMENT.md](DEPLOYMENT.md). Public reading fallback remains enabled until a real HTTPS API has passed external testing.
+
+Mobile navigation correction: Replay is below all three scrolls in both languages; the readings anchor uses a small phone offset and tighter section spacing. Narrow cards/headings wrap within their column. The reveal whisper starts 350 ms before the 1.45-second logo transition finishes, still at 80% and respecting mute; clicks remain silent.
