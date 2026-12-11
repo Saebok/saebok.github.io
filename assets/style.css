@@ -192,3 +192,6 @@ html[lang=ko] .manual-title h2,html[lang=ko] .imported-reading h2{font:400 26px/
 .hero h1[tabindex="-1"]:focus{outline:none}
 
 .welcome-name{width:min(100%,400px);margin:24px auto 0;display:grid;gap:12px;text-align:center}.welcome-name label{font-size:17px;color:var(--gold)}.welcome-name input{width:100%;min-width:0;min-height:50px;padding:12px 16px;font:inherit;font-size:17px;color:var(--ink);background:#12221e;border:1px solid #d9b97966;border-radius:4px;text-align:center}.welcome-name input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}.welcome-name small{font:13px/1.6 system-ui;color:var(--muted)}.welcome-name .enter{width:100%;margin:0;cursor:pointer;background:#1c2d24;color:var(--gold);font:inherit;min-height:50px;white-space:normal;overflow-wrap:anywhere}.change-name{background:none;border:0;color:var(--gold);font:inherit;cursor:pointer;min-height:44px}.change-name[hidden]{display:none}.welcome-name button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+
+/* One name field, one centered action, one quiet privacy hint. */
+.welcome-name{gap:14px}.welcome-name .enter{display:flex;align-items:center;justify-content:center;text-align:center;padding:12px 18px}.welcome-name small{margin-top:0}

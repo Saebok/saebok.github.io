@@ -55,4 +55,4 @@ Material changes should be clearly notified and any required fresh consent obtai
 **Before public operation:** Finalize the operator and real service policy; obtain new consent before adding public internet access, storage or new interpretation methods.
 
 
-Only your chosen nickname is kept in this browser tab’s session storage to prefill readings and survives page reloads until the tab session ends or you clear it with Change name. It is never put in URLs or sent to the calculator. Birth details and results are not saved in this session storage.
+Only your chosen nickname is kept in this browser tab’s session storage to prefill readings and survives page reloads until the tab session ends or you clear the name field on the homepage. It is never put in URLs or sent to the calculator. Birth details and results are not saved in this session storage.

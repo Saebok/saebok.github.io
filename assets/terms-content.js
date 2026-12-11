@@ -29,7 +29,7 @@ window.SaebokTerms = {
       ],
       [
         "7. Privacy and present data handling",
-        "Your nickname and birth country/province stay in the browser for entry and review. Only your chosen nickname is kept in this browser tab’s session storage to prefill readings and survives page reloads until the tab session ends or you clear it with Change name. It is never put in URLs or sent to the calculator. Birth details and results are not saved in this session storage. After consent, consultation sends birth date, birth time or unknown, gender calculation setting, birthplace timezone, repeated-time selection, and consent flag to office server nf11 (192.168.123.11:8001). The purpose is to calculate and return pillars, visible element counts, cycles, and optional wealth-symbol/annual/calendar themes. Calculations run on that office server, not your phone or Mac. Browser/server working memory is used; no database, files, or browser storage intentionally retain requests or readings. This backend does not log access requests, inputs, or results. Browser autofill/restoration is separate. This is an office-network HTTP test, not public internet access. Use fictional details for testing while HTTPS is not enabled."
+        "Your nickname and birth country/province stay in the browser for entry and review. Only your chosen nickname is kept in this browser tab’s session storage to prefill readings and survives page reloads until the tab session ends or you clear the name field on the homepage. It is never put in URLs or sent to the calculator. Birth details and results are not saved in this session storage. After consent, consultation sends birth date, birth time or unknown, gender calculation setting, birthplace timezone, repeated-time selection, and consent flag to office server nf11 (192.168.123.11:8001). The purpose is to calculate and return pillars, visible element counts, cycles, and optional wealth-symbol/annual/calendar themes. Calculations run on that office server, not your phone or Mac. Browser/server working memory is used; no database, files, or browser storage intentionally retain requests or readings. This backend does not log access requests, inputs, or results. Browser autofill/restoration is separate. This is an office-network HTTP test, not public internet access. Use fictional details for testing while HTTPS is not enabled."
       ],
       [
         "8. Future interpretation methods and saved results",
@@ -125,7 +125,7 @@ window.SaebokTerms = {
       ],
       [
         "처리 장소와 보유",
-        "선택한 이름/별명만 이 브라우저 탭의 세션 저장소에 보관하여 풀이에 미리 입력합니다. 새로고침 후에도 유지되며 탭 세션 종료 또는 이름 변경으로 지울 때까지 사용합니다. URL에 넣거나 계산 서버로 보내지 않습니다. 출생 정보와 풀이 결과는 이 세션 저장소에 저장하지 않습니다. 사무실 서버 nf11의 처리 메모리와 현재 브라우저. 입력/결과를 DB·파일·브라우저 저장소에 의도적으로 보관하거나 서버 요청 로그를 기록하지 않습니다. 사무실 HTTP 테스트이며 HTTPS는 아직 없습니다."
+        "선택한 이름/별명만 이 브라우저 탭의 세션 저장소에 보관하여 풀이에 미리 입력합니다. 새로고침 후에도 유지되며 탭 세션 종료 또는 홈의 이름 입력란을 비워 지울 때까지 사용합니다. URL에 넣거나 계산 서버로 보내지 않습니다. 출생 정보와 풀이 결과는 이 세션 저장소에 저장하지 않습니다. 사무실 서버 nf11의 처리 메모리와 현재 브라우저. 입력/결과를 DB·파일·브라우저 저장소에 의도적으로 보관하거나 서버 요청 로그를 기록하지 않습니다. 사무실 HTTP 테스트이며 HTTPS는 아직 없습니다."
       ],
       [
         "선택권",
