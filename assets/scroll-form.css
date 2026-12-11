@@ -1,0 +1,50 @@
+/* Shared parchment presentation for reading entry and review. */
+.birth-panel{background:none;border:0;padding:0;box-shadow:none}
+/* A single continuous sheet; rollers belong only to its outer edges. */
+.scroll-sheet{position:relative;margin:38px 0;padding:24px clamp(22px,5vw,54px);border:1px solid #bda777;border-radius:3px;background:linear-gradient(90deg,#c7b38b 0%,#ecdfbf 4%,#f4e9ce 47%,#ebddba 96%,#c4ac7f 100%);color:#344137;box-shadow:0 18px 45px #0004,inset 0 0 60px #98754312}
+.scroll-sheet::before,.scroll-sheet::after{content:"";position:absolute;left:-12px;right:-12px;height:20px;border:1px solid #98794b;border-radius:10px;background:linear-gradient(#806334,#d9b879 35%,#cbaa67 60%,#77592d);box-shadow:0 4px 9px #0004;pointer-events:none}
+.scroll-sheet::before{top:-11px}.scroll-sheet::after{bottom:-11px}
+.scroll-sheet .form-heading{margin:0;padding:30px 0 34px;border:0;background:none;box-shadow:none}
+#birth-details>fieldset,.scroll-sheet .form-bottom,.scroll-sheet .birth-review{position:relative;margin:0;padding:32px 0;border:0;border-top:1px solid #ad8b49;border-radius:0;background:none;box-shadow:none;min-width:0}
+.scroll-sheet #birth-details{margin:0;padding:0;border:0;background:none}
+.scroll-sheet:has(.live-reading:not([hidden])){background:none}
+#birth-details>fieldset>legend{float:left;width:100%;margin:0 0 24px;padding:0;color:#66502b;font-size:22px}#birth-details>fieldset>legend+*{clear:both}
+#birth-details label,.birth-review dt,.form-heading h2,.birth-review h2,.consent-panel h3{color:#344137}.form-heading p,.form-heading .eyebrow,#birth-details small,#birth-details .field-note,.form-caption,.birth-review p,.birth-review dd,.consent-summary,.consent-check{color:#5b6655}
+#birth-details input:not([type=checkbox]),#birth-details select{background:#fffaf080;border-color:#9b875866;color:#293b32;box-shadow:inset 0 1px 3px #785c3010}#birth-details input::placeholder{color:#747b69}#birth-details input:disabled{background:#cdbf9f40}#birth-details select option{background:#f0e4c8;color:#293b32}
+.form-bottom .consent-panel{background:transparent;border-color:#9b875855}.form-bottom button,.birth-review button{background:#233d32;color:#f2e5c5;border-color:#536246}.form-bottom .eyebrow,.birth-review .eyebrow{color:#80602b}.birth-review dl{border-color:#9b875855}.preview-banner{max-width:880px;margin:10px auto 28px;padding:12px 18px;border:1px solid var(--line);color:var(--gold);text-align:center;font-size:14px}
+@media(max-width:600px){.scroll-sheet{margin:30px 0;padding:18px 20px}.scroll-sheet::before,.scroll-sheet::after{left:-7px;right:-7px;height:16px}.scroll-sheet::before{top:-9px}.scroll-sheet::after{bottom:-9px}.scroll-sheet .form-heading{padding:24px 0 28px}#birth-details>fieldset,.scroll-sheet .form-bottom,.scroll-sheet .birth-review{padding:26px 0}.detail-main{padding-inline:20px}}
+
+/* Larger, readable parchment type. */
+.scroll-sheet{font-size:18px;line-height:1.85}
+.scroll-sheet .form-heading h2,.scroll-sheet .birth-review h2{font-size:clamp(30px,4vw,38px);line-height:1.4}
+.scroll-sheet .form-heading p,.scroll-sheet .form-heading .eyebrow,.scroll-sheet .birth-review p{font-size:18px}
+.scroll-sheet #birth-details>fieldset>legend{font-size:26px;line-height:1.5}
+.scroll-sheet label,.scroll-sheet .field label,.scroll-sheet .birth-review dt,.scroll-sheet .birth-review dd{font-size:19px;line-height:1.7}
+.scroll-sheet input:not([type=checkbox]),.scroll-sheet select{font-size:19px;min-height:54px;line-height:1.5}
+.scroll-sheet small,.scroll-sheet .field-note,.scroll-sheet .form-caption{font-size:16px;line-height:1.8}
+.scroll-sheet .consent-panel h3{font-size:28px;line-height:1.5}
+.scroll-sheet .consent-summary,.scroll-sheet .consent-check,.scroll-sheet .consent-check span{font-size:18px;line-height:1.8}
+.scroll-sheet button{font-size:19px;min-height:54px;line-height:1.5}
+@media(max-width:600px){
+ .scroll-sheet{font-size:17px}.scroll-sheet .form-heading h2,.scroll-sheet .birth-review h2{font-size:29px}
+ .scroll-sheet #birth-details>fieldset>legend{font-size:24px}
+ .scroll-sheet label,.scroll-sheet .field label,.scroll-sheet .birth-review dt,.scroll-sheet .birth-review dd{font-size:18px}
+ .scroll-sheet input:not([type=checkbox]),.scroll-sheet select{font-size:18px;max-width:100%;min-width:0}
+ .scroll-sheet button{font-size:18px;white-space:normal;overflow-wrap:anywhere}
+}
+
+/* Bring the parchment closer without enlarging or cropping the whole page. */
+.detail-main{max-width:1120px;padding-top:100px;padding-inline:30px}
+.detail-hero{padding:12px 0 20px}.detail-hero .seal{margin-bottom:16px}
+.preview-banner{margin:0 auto 18px;padding:8px 14px}
+.scroll-sheet{margin-top:24px;padding-inline:clamp(24px,4vw,48px)}
+@media(min-width:1200px){.detail-main{width:calc(100% - 100px)}}
+@media(max-width:600px){.detail-main{padding:90px 16px 50px}.detail-hero{padding:8px 0 16px}.scroll-sheet{margin-top:22px;padding-inline:18px}.preview-banner{font-size:13px}}
+
+/* Compatibility shares the same sheet across both profiles and review. */
+.scroll-sheet input:not([type=checkbox]),.scroll-sheet select{background:#fffaf080;border-color:#9b875866;color:#293b32}.scroll-sheet select option{background:#f0e4c8;color:#293b32}.scroll-sheet input::placeholder{color:#747b69}
+.scroll-sheet .field label,.scroll-sheet h2,.scroll-sheet h3,.scroll-sheet dt,.scroll-sheet dd{color:#344137}.scroll-sheet small,.scroll-sheet .field-note,.scroll-sheet .eyebrow{color:#665b40}
+.scroll-sheet .consent-panel,.scroll-sheet .pair-review article{background:transparent;border-color:#ad8b4955;color:#344137}.scroll-sheet .consent-panel{border-inline:0;border-bottom:0;border-top:1px solid #ad8b49;border-radius:0;margin-top:30px;padding-inline:0}
+.scroll-sheet .compatibility-actions button{background:#233d32;color:#f2e5c5;border-color:#536246}.scroll-sheet .pair-review{gap:24px}.scroll-sheet .pair-review article{min-width:0}.scroll-sheet dd{overflow-wrap:anywhere}
+.birth-panel:has(>.live-reading:not([hidden]))>.scroll-sheet{display:none}
+@media(max-width:600px){.scroll-sheet .pair-review{grid-template-columns:1fr}.scroll-sheet .compatibility-actions{flex-wrap:wrap}.scroll-sheet .compatibility-actions button{min-width:0}}
