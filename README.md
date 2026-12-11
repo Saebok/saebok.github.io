@@ -62,3 +62,13 @@ Public HTTPS backend preparation and launch gates: [DEPLOYMENT.md](DEPLOYMENT.md
 Mobile navigation correction: Replay is below all three scrolls in both languages; the readings anchor uses a small phone offset and tighter section spacing. Narrow cards/headings wrap within their column. The reveal whisper starts 350 ms before the 1.45-second logo transition finishes, still at 80% and respecting mute; clicks remain silent.
 
 Compact unknown pillar labels use N/A in both languages across all three readings; full missing-time explanations remain unchanged.
+
+## Hosting decision — current
+
+Keep the nf11 office backend for now. The owner will identify a different external hosting destination later and request migration separately; provider, domain and final frontend location are undecided. A different real domain is acceptable. Cloudflare/office tunneling is only an earlier option, not a selected setup. No migration, DNS change, account creation, purchase or public API activation is part of this documentation update. See [deployment plan](DEPLOYMENT.md).
+
+Latest application source: `5ee7b27` (after `747f8d9`), pushed to GitHub and copied to the office installation. Replay follows all three scrolls; compact unknown pillars use N/A in both languages. Whisper starts 350 ms before logo reveal completes, at 80%, never on clicks. Syntax, bilingual rendering checks and direct office source comparisons passed; the latest phone appearance still awaits owner review.
+
+## Session nickname entry
+
+Both homepages ask for a name/nickname before Continue. Only that nickname uses sessionStorage for the current tab; Change name clears it. It prefills editable Saju/Wealth names and Compatibility Person 1 only. Person 2, birth details and results are never stored by this feature. Names stay out of URLs and API payloads. Direct reading links still work with manual name entry. If storage is blocked, entry works in memory but cannot persist across documents. Existing intro, reveal, mute and readings remain unchanged; no temple edge decorations are included.

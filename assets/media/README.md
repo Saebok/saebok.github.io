@@ -19,3 +19,5 @@ One reusable player restarts on repeated interactions, ducks the background musi
 Current preview update: the same Soft clip now plays at 25% player volume (previously 65%). It also plays once when the entrance logo transition finishes and reveals the landing page, subject to browser audio policy and the shared mute setting. Skip and automatic completion use the same completion hook, avoiding duplicate cues.
 
 Latest user correction — transition only: all click and navigation whisper triggers are removed. The approved Soft clip plays only when `app.js` completes the temple-video/logo reveal into the landing page, at 80% player volume, respecting mute. This supersedes the earlier interaction-sound and 25% preview entries. No new generation or audio edits.
+
+Current timing correction: the same approved Soft clip starts 1,100 ms into the 1,450 ms logo transition (350 ms before completion), at 80% with shared mute. No click or navigation whispers. This supersedes the completion-only timing above. No new audio generation. Hosting migration is deferred; reuse these existing local assets and their provenance on any future host.

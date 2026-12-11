@@ -1,3 +1,5 @@
+> Hosting decision: the owner will supply a different external destination later. Keep calculations on nf11 for office testing now; no Cloudflare tunnel, domain, external runtime or public API connection is selected/active. Migration is deferred. Current frontend release is `5ee7b27`, installed on the office server. See [deployment plan](../DEPLOYMENT.md).
+
 > Current status — 2026-12-11: all three reading APIs run on nf11 for office testing. Historical draft notes below retain earlier milestones; current behavior is summarized in the repository README. Public GitHub Pages remains on the availability fallback. No public tunnel is active. See [HTTPS deployment plan](../DEPLOYMENT.md) before exposing any API.
 
 # New Luck local Saju backend
