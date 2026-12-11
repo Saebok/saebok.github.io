@@ -104,3 +104,7 @@ Verification: 24 Python tests, 20 complete bilingual wealth renders covering all
 `assets/chart-reading.js` composes bilingual personal/work/planning/relationship context from these features. All three live scrolls use it. Wealth annual/decade items also carry `context` linking the period to natal role echoes and stem/branch relationships. Calendar exclusions now cover every known natal branch, rather than only year/day. Unknown hour and boundary-day year/month information remain omitted.
 
 AI branding was removed from HTML, metadata and current notices because this implementation uses chart calculations and authored rules. Existing office-network boundaries, no request logging, memory-only handling, and free-service status remain unchanged. New tests cover fixed-Day-Master hour/month/year changes, identical pillars remaining identical, missing-hour and solar-term uncertainty, both-language complete rendering, and partner-order invariance.
+
+## Temporary public test API
+
+Owner authorized Cloudflare Quick Tunnel testing on 2026-12-11. `public_api.py` is an API-only WSGI application using `requirements-public.txt` in isolated `.venv-public`, bound to 127.0.0.1:8002. This supersedes the no-tunnel status above for temporary testing only. Original LAN preview on 8001 is unchanged. No serving of project files, request/birth/result logs or database. See DEPLOYMENT.md for request limits, keyed client counters, timeouts, trust boundaries and shutdown. Public API URL lives in assets/api-config.js; office requests stay same-origin.

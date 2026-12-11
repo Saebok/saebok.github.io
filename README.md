@@ -78,3 +78,7 @@ Nickname entry simplified: label, editable field, centered “Let’s begin” /
 ## Approved scroll forms
 
 Both-language Saju, Compatibility and Wealth & Fortune entry/review screens use one large parchment sheet with top/bottom rollers, thin gold dividers and larger readable type. Compatibility retains its two-profile steps on the same sheet. Result content and all calculation/consent/video logic remain unchanged; the entry sheet hides when results appear. Shared presentation: assets/scroll-form.css. The optional scroll-preview pages remain separate local prototypes, not part of this release. No additional temple side vectors.
+
+## Temporary public API test - 2026-12-11
+
+Owner authorized a free Quick Tunnel. Public GitHub Pages uses the explicit HTTPS endpoint in assets/api-config.js for three APIs; office pages retain same-origin LAN requests. nf11 runs an isolated API-only Waitress listener on loopback 8002 with validation, rate/concurrency limits and process deadlines. No static/source files are exposed. The LAN service is unchanged. This is anonymous testing, not an authenticated production service or uptime guarantee. Tunnel URL changes on restart; update config and verify before republishing. Use fictional details; Cloudflare relays traffic and terminates TLS. No birth/result persistence. See DEPLOYMENT.md.

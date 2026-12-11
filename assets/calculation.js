@@ -3,7 +3,7 @@
  const get=id=>document.getElementById(id),ko=document.documentElement.lang==='ko';
  const form=get('birth-details');if(!form)return;
  const unavailable=()=>location.assign('../status/coming-soon_준비중.html');
- if(location.hostname==='saebok.github.io'){location.replace('../status/coming-soon_준비중.html');return;}
+ if(location.hostname==='saebok.github.io'&&!window.SaebokAPI?.ready){location.replace('../status/coming-soon_준비중.html');return;}
  const zones=get('birth-timezone'),country=get('birth-country'),status=get('consult-status'),result=get('live-reading'),button=document.querySelector('.consult-button');
  const occurrence=get('time-occurrence'),occurrenceField=get('time-occurrence-field');
  function resetOccurrence(){occurrenceField.hidden=true;occurrence.disabled=true;occurrence.required=false;occurrence.value='';}
@@ -82,7 +82,7 @@
   button.disabled=true;button.setAttribute('aria-busy','true');result.hidden=true;status.hidden=false;status.textContent=ko?'당신의 명식을 계산하고 있어요…':'Calculating your Four Pillars…';
   const local=['localhost','127.0.0.1'].includes(location.hostname);
   const api=document.body.dataset.reading==='wealth'?'/api/fortune':'/api/saju';
-  const endpoint=local&&location.port==='8000'?location.protocol+'//'+location.hostname+':8001'+api:api;
+  const endpoint=window.SaebokAPI?.endpoint(api)||(local&&location.port==='8000'?location.protocol+'//'+location.hostname+':8001'+api:api);
   try{const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:controller.signal,body:JSON.stringify({birthDate:get('birth-date').value,birthTime:get('unknown-time').checked?null:get('birth-time').value,gender:get('birth-gender').value,timezone:zones.value,timeOccurrence:occurrence.value||'reject',consent:true})});if(response.status>=500||response.status===404){unavailable();return;}const data=await response.json();if(id!==requestId)return;if(data.error==='ambiguous_time'){
    document.querySelector('.edit-details').click();
    occurrenceField.hidden=false;occurrence.disabled=false;occurrence.required=true;occurrence.value='';

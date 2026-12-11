@@ -1,7 +1,7 @@
 window.SaebokTerms = {
   "en": {
     "title": "Terms of Use & Entertainment Notice",
-    "intro": "Local test notice · Version local-backend-2026-12-10 · Not final terms for a public service.",
+    "intro": "Temporary HTTPS test notice · Version tunnel-test-2026-12-11 · Use fictional birth details during testing.",
     "sections": [
       [
         "1. About New Luck",
@@ -29,7 +29,7 @@ window.SaebokTerms = {
       ],
       [
         "7. Privacy and present data handling",
-        "Your nickname and birth country/province stay in the browser for entry and review. Only your chosen nickname is kept in this browser tab’s session storage to prefill readings and survives page reloads until the tab session ends or you clear the name field on the homepage. It is never put in URLs or sent to the calculator. Birth details and results are not saved in this session storage. After consent, consultation sends birth date, birth time or unknown, gender calculation setting, birthplace timezone, repeated-time selection, and consent flag to office server nf11 (192.168.123.11:8001). The purpose is to calculate and return pillars, visible element counts, cycles, and optional wealth-symbol/annual/calendar themes. Calculations run on that office server, not your phone or Mac. Browser/server working memory is used; no database, files, or browser storage intentionally retain requests or readings. This backend does not log access requests, inputs, or results. Browser autofill/restoration is separate. This is an office-network HTTP test, not public internet access. Use fictional details for testing while HTTPS is not enabled."
+        "Your nickname and birth country/province stay in the browser for entry and review. Only your chosen nickname is kept in this browser tab’s session storage to prefill readings and survives page reloads until the tab session ends or you clear the name field on the homepage. It is never put in URLs or sent to the calculator. Birth details and results are not saved in this session storage. After consent, consultation sends birth date, birth time or unknown, gender calculation setting, birthplace timezone, repeated-time selection, and consent flag to office server nf11 (192.168.123.11:8001). The purpose is to calculate and return pillars, visible element counts, cycles, and optional wealth-symbol/annual/calendar themes. Calculations run on that office server, not your phone or Mac. Browser/server working memory is used; no database, files, or browser storage intentionally retain requests or readings. This backend does not log access requests, inputs, or results. Browser autofill/restoration is separate. Public testing uses HTTPS from GitHub Pages through a temporary Cloudflare Quick Tunnel to a restricted API on nf11. Cloudflare terminates HTTPS and relays calculation inputs/results; its infrastructure processes connection metadata such as IP addresses. The API keeps only short-lived in-memory hashed client counters for abuse prevention. No birth details or results are intentionally logged or stored. Office LAN HTTP links remain unencrypted; use fictional details during this temporary test."
       ],
       [
         "8. Future interpretation methods and saved results",
@@ -56,7 +56,7 @@ window.SaebokTerms = {
       ],
       [
         "Location and retention",
-        "Working memory on office server nf11 and the current browser. No intentional database/file/browser-storage retention or backend request logs. Office HTTP testing; HTTPS is not enabled yet."
+        "Working memory on office server nf11 and the current browser. No intentional database/file/browser-storage retention or backend request logs. Public test: HTTPS through Cloudflare; office LAN links: HTTP. Ephemeral abuse counters expire after 60 seconds, with no birth details in those counters."
       ],
       [
         "Choice",
@@ -98,7 +98,7 @@ window.SaebokTerms = {
       ],
       [
         "7. 개인정보와 현재 처리 방식",
-        "이름/별명과 출생 국가·지역은 브라우저에서 입력과 검토에만 사용됩니다. 동의 후 상담하기를 누르면 생년월일, 출생 시간 또는 모름, 성별 계산 설정, 출생지 시간대, 반복 시각 선택과 동의 표시를 사무실 서버 nf11(192.168.123.11:8001)로 전송합니다. 목적은 명식·오행 개수·대운 및 선택한 재물 상징·연도별 테마·전통 달력 후보 계산과 결과 반환입니다. 계산은 휴대폰이나 Mac이 아니라 해당 사무실 서버에서 수행합니다. 브라우저와 서버는 요청과 결과를 처리 중 메모리에서만 사용하며 DB·파일·브라우저 저장소에 의도적으로 저장하지 않습니다. 이 서버는 접속 요청·입력·결과 로그를 기록하지 않습니다. 브라우저 자체 자동완성·복원은 별도 동작할 수 있습니다. 현재는 사무실 네트워크의 HTTP 테스트이며 인터넷에 공개하지 않습니다. HTTPS가 없는 사무실 테스트에서는 가상 정보를 권장합니다."
+        "이름/별명과 출생 국가·지역은 브라우저에서 입력과 검토에만 사용됩니다. 동의 후 상담하기를 누르면 생년월일, 출생 시간 또는 모름, 성별 계산 설정, 출생지 시간대, 반복 시각 선택과 동의 표시를 사무실 서버 nf11(192.168.123.11:8001)로 전송합니다. 목적은 명식·오행 개수·대운 및 선택한 재물 상징·연도별 테마·전통 달력 후보 계산과 결과 반환입니다. 계산은 휴대폰이나 Mac이 아니라 해당 사무실 서버에서 수행합니다. 브라우저와 서버는 요청과 결과를 처리 중 메모리에서만 사용하며 DB·파일·브라우저 저장소에 의도적으로 저장하지 않습니다. 이 서버는 접속 요청·입력·결과 로그를 기록하지 않습니다. 브라우저 자체 자동완성·복원은 별도 동작할 수 있습니다. 현재는 사무실 네트워크의 HTTP 테스트이며 인터넷에 공개하지 않습니다. 공개 테스트는 GitHub Pages에서 Cloudflare 임시 HTTPS 터널을 거쳐 nf11의 제한된 API로 연결됩니다. Cloudflare가 HTTPS를 종료하고 계산 입력과 결과를 중계하며 IP 등 연결 정보를 처리합니다. API는 남용 방지를 위해 해시된 클라이언트 식별자와 요청 횟수만 메모리에 최대 60초간 보관합니다. 출생 정보와 결과는 기록하거나 저장하지 않습니다. 사무실 LAN HTTP 링크는 암호화되지 않습니다. 임시 테스트에서는 가상 정보를 사용해 주세요."
       ],
       [
         "8. 향후 해석 방식 변경와 결과 저장",
@@ -125,7 +125,7 @@ window.SaebokTerms = {
       ],
       [
         "처리 장소와 보유",
-        "선택한 이름/별명만 이 브라우저 탭의 세션 저장소에 보관하여 풀이에 미리 입력합니다. 새로고침 후에도 유지되며 탭 세션 종료 또는 홈의 이름 입력란을 비워 지울 때까지 사용합니다. URL에 넣거나 계산 서버로 보내지 않습니다. 출생 정보와 풀이 결과는 이 세션 저장소에 저장하지 않습니다. 사무실 서버 nf11의 처리 메모리와 현재 브라우저. 입력/결과를 DB·파일·브라우저 저장소에 의도적으로 보관하거나 서버 요청 로그를 기록하지 않습니다. 사무실 HTTP 테스트이며 HTTPS는 아직 없습니다."
+        "선택한 이름/별명만 이 브라우저 탭의 세션 저장소에 보관하여 풀이에 미리 입력합니다. 새로고침 후에도 유지되며 탭 세션 종료 또는 홈의 이름 입력란을 비워 지울 때까지 사용합니다. URL에 넣거나 계산 서버로 보내지 않습니다. 출생 정보와 풀이 결과는 이 세션 저장소에 저장하지 않습니다. 사무실 서버 nf11의 처리 메모리와 현재 브라우저. 입력/결과를 DB·파일·브라우저 저장소에 의도적으로 보관하거나 서버 요청 로그를 기록하지 않습니다. 공개 테스트는 Cloudflare를 통한 HTTPS이며 사무실 LAN은 HTTP입니다. 출생 정보가 없는 남용 방지 카운터는 60초 후 만료됩니다."
       ],
       [
         "선택권",
@@ -138,3 +138,5 @@ window.SaebokTerms = {
     ]
   }
 };
+window.SaebokTerms.en.sections.unshift(['Temporary HTTPS test', 'Use fictional birth details. Public requests pass through Cloudflare Quick Tunnel over HTTPS to the nf11 API. Cloudflare terminates HTTPS and relays inputs/results, processing connection metadata such as IP addresses. Only keyed request counters remain in API memory for up to 60 seconds; no birth details or results are logged or saved. Office LAN links remain unencrypted HTTP.']);
+window.SaebokTerms.ko.sections.unshift(['임시 HTTPS 테스트', '가상 출생 정보를 사용해 주세요. 공개 요청은 Cloudflare 임시 HTTPS 터널을 거쳐 nf11 API로 전달됩니다. Cloudflare가 HTTPS를 종료하고 입력과 결과를 중계하며 IP 등 연결 정보를 처리합니다. 서버는 해시된 요청 제한 카운터만 최대 60초간 메모리에 보관하며 출생 정보와 결과는 기록하거나 저장하지 않습니다. 사무실 LAN 링크는 암호화되지 않은 HTTP입니다.']);

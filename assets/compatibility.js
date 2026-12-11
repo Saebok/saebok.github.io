@@ -1,7 +1,7 @@
 (() => {
  const root=document.querySelector('.compatibility-main');if(!root)return;
  const fallback=()=>location.assign('../status/coming-soon_준비중.html');
- if(location.hostname==='saebok.github.io'){fallback();return;}
+ if(location.hostname==='saebok.github.io'&&!window.SaebokAPI?.ready){fallback();return;}
  let lang=document.documentElement.lang==='ko'?'ko':'en',step=1,completed=false,pending=false,requestId=0,controller=null;
  const get=id=>document.getElementById(id),t=key=>window.SaebokCompatibilityText[lang][key];
  const form1=get('person-1-form'),form2=get('person-2-form'),review=get('compatibility-review'),result=get('compatibility-result'),status=get('compatibility-status'),consult=get('compatibility-consult'),consent=get('agree-terms');
@@ -47,7 +47,7 @@
   if(pending||completed)return;if(!consent.checked){showStep(2);consent.focus();return;}
   pending=true;consult.disabled=true;consult.setAttribute('aria-busy','true');status.hidden=false;status.textContent=t('loading');
   const token=++requestId,current=new AbortController();controller=current;const timeout=setTimeout(()=>current.abort(),20000);
-  const endpoint=['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8000'?location.protocol+'//'+location.hostname+':8001/api/compatibility':'/api/compatibility';
+  const endpoint=window.SaebokAPI?.endpoint('/api/compatibility')||(['localhost','127.0.0.1'].includes(location.hostname)&&location.port==='8000'?location.protocol+'//'+location.hostname+':8001/api/compatibility':'/api/compatibility');
   try{
    const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},cache:'no-store',signal:current.signal,body:JSON.stringify({people:profiles.map(p=>p.payload()),consent:true})});
    if(response.status>=500||response.status===404){fallback();return;}

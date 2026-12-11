@@ -35,3 +35,17 @@ Restore the static public availability fallback first. Stop or roll back only th
 ## Release boundary
 
 This release publishes the tested visual/audio changes and this plan. It does not install a public runtime, configure DNS, start a tunnel, or claim that the production security controls above are already implemented. Public deployment needs a separate owner-requested migration, implementation and verification after the destination/domain choice. No migration has been performed.
+
+## Authorized temporary tunnel test — 2026-12-11
+
+Owner now authorized a free Cloudflare Quick Tunnel and external testing; the later external-server migration remains deferred. A separate `backend/public_api.py` uses Waitress 3.0.2 on 127.0.0.1:8002, in `backend/.venv-public` inside Saebok. Existing LAN service 8001 is not restarted or reconfigured. Official cloudflared is stored in `tools/cloudflared` after release-checksum verification. No system install, account, subscription, router forwarding or sudo.
+
+Only GET /api/health and POST/OPTIONS /api/saju, /api/compatibility, /api/fortune are exposed. No static/file routes. Exact GitHub Pages origin, tunnel-overwritten loopback Host, HTTPS proxy check, bounded JSON/header sizes, strict payload fields, 12 calculation attempts/client/minute and 120 total/minute, bounded 512 hashed-client map, two calculations at once and child-process time limit protect the test API. These are abuse controls, not user authentication. Anyone can reproduce a public request; CORS is not authentication. Client identities from CF-Connecting-IP are trusted only on the loopback tunnel listener; other local users with access to the shared account/host remain a trust boundary. No birth/result/access logs; ephemeral counters contain only keyed client hashes and counts.
+
+Runtime files are private in run/: public-api.pid/log, quick-tunnel.pid/log, cloudflared-version.txt. The Quick Tunnel address is temporary and changes after restarting the tunnel. Do not declare external availability before a URL is issued and real HTTPS tests pass. If tunnel provisioning fails, leave public frontend fallback enabled and report the provider failure. No automatic reboot/startup service is configured.
+
+Shutdown: verify /proc/PID/cwd is this Saebok root and /proc/PID/cmdline matches backend/public_api.py or tools/cloudflared before stopping only the PIDs in run/public-api.pid and run/quick-tunnel.pid. Never stop the existing office backend PID. Keep tunnel logs private; they contain connection metadata, not birth payloads.
+
+### Active test endpoint
+
+`https://honors-usage-bomb-armor.trycloudflare.com` is the issued temporary API base. Cloudflared 2026.12.0 was verified against official release SHA256 `55a73f40dfac9bee4a3bde83d8e8ff9364ba35816c4921adca949dc4fb9ba3ef`. Initial provisioning returned 429; one later retry succeeded. Public HTTPS health and three synthetic calculation routes work; private paths return 404. Thirty-eight Python checks passed locally and on nf11. Real local production HTTP tests cover origin rejection, payload validation and rate-limit responses. A separate-network mobile-data browser check remains required; public-route requests from the office do not establish it. No reboot/startup guarantee.

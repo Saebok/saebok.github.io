@@ -11,3 +11,6 @@ run/
 backend/.venv-public/
 *.pem
 *.key
+
+# Project-local tunnel binary (downloaded and checksum verified on nf11)
+tools/cloudflared
