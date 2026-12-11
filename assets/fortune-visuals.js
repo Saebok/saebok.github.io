@@ -7,7 +7,7 @@ window.SaebokFortuneVisuals={render(data,result,create,ko){
  const pillars=create('div',undefined,'pillars fortune-pillars');
  for(const [key,label] of [['year',ko?'년주':'Year'],['month',ko?'월주':'Month'],['day',ko?'일주':'Day'],['hour',ko?'시주':'Hour']]){
   const p=data.pillars[key],card=create('article',undefined,'pillar');if(key==='day')card.classList.add('fortune-day-pillar');
-  card.append(create('p',label),create('strong',p?p.hanja:'—'),create('h3',p?p.korean:(ko?'미정':'Unknown')),create('small',p?names[p.stemElement]+' / '+names[p.branchElement]:(ko?'출생 시간 확인 필요':'Birth time needed')));pillars.append(card);
+  card.append(create('p',label),create('strong',p?p.hanja:'—'),create('h3',p?p.korean:'N/A'),create('small',p?names[p.stemElement]+' / '+names[p.branchElement]:(ko?'출생 시간 확인 필요':'Birth time needed')));pillars.append(card);
  }
  overview.append(pillars);
  const figure=create('figure',undefined,'fortune-elements');

@@ -41,7 +41,7 @@
   result.append(node('p',get('birth-date').value+' · '+(data.unknownTime?(ko?'시간 모름':'Time unknown'):get('birth-time').value)+' · '+data.method.timezone));
   const pillars=node('div',undefined,'pillars');
   for(const [key,label] of [['hour',ko?'시주':'Hour'],['day',ko?'일주':'Day'],['month',ko?'월주':'Month'],['year',ko?'년주':'Year']]){
-   const p=data.pillars[key],card=node('article',undefined,'pillar');card.append(node('p',label),node('strong',p?p.hanja:'—'),node('h3',p?p.korean:(ko?'미정':'Unknown')));
+   const p=data.pillars[key],card=node('article',undefined,'pillar');card.append(node('p',label),node('strong',p?p.hanja:'—'),node('h3',p?p.korean:'N/A'));
    card.append(node('small',p?names[p.stemElement]+' / '+names[p.branchElement]:(ko?'시간 확인 필요':'Birth time needed')));pillars.append(card);
   }result.append(pillars);
   result.append(window.SaebokZodiac(data,ko,node));
