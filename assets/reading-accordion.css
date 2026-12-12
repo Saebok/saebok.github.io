@@ -32,3 +32,7 @@
 .wealth-reading .wealth-year>p{font-size:18px;line-height:1.85;margin:0}
 .wealth-reading .wealth-year>h5{font-size:16px;color:var(--gold);margin:20px 0 8px}
 @media(max-width:600px){.wealth-reading .wealth-year.reading-disclosure{padding:18px}.wealth-reading .wealth-year>p{font-size:17px}}
+
+/* Decade and nested technical summaries match the primary section controls. */
+.live-reading .wealth-cycle.reading-disclosure>summary{font-size:23px;font-weight:600;line-height:1.5}.live-reading .reading-disclosure>summary .reading-summary-label,.live-reading .reading-disclosure>summary .reading-toggle{transform:none}
+@media(max-width:600px){.live-reading .wealth-cycle.reading-disclosure>summary{font-size:21px}}
