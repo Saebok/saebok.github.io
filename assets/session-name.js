@@ -9,7 +9,7 @@
   const input=form.querySelector('input'),button=form.querySelector('[type=submit]');
   function display(){input.value=memory;button.textContent=ko?'시작하기':'Let’s begin';}
   display();input.addEventListener('input',()=>{input.setCustomValidity('');save(input.value);});
-  form.addEventListener('submit',event=>{event.preventDefault();if(!clean(input.value)){input.setCustomValidity(ko?'이름이나 별명을 입력해 주세요.':'Enter a name or nickname.');input.reportValidity();return;}save(input.value);display();location.hash='readings';});
+  form.addEventListener('submit',event=>{event.preventDefault();if(!clean(input.value)){input.setCustomValidity(ko?'이름이나 별명을 입력해 주세요.':'Enter a name or nickname.');input.reportValidity();return;}save(input.value);display();history.replaceState(null,'',location.pathname+location.search+'#readings');const first=document.querySelector('.scroll-card');if(first){first.focus({preventScroll:true});first.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'});}});
  }
  // Forms are already initialized. Person 2 must always remain independent.
  const field=document.querySelector('#reading-name')||document.querySelector('#person-1-name');
