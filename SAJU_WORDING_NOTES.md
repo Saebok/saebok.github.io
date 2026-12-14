@@ -1,0 +1,10 @@
+# Bilingual chart-dependent Saju wording
+
+Applied to the real English and Korean Saju pages. Existing layout, charts, five expandable interpretation sections, consent/review/video flow, and calculator remain unchanged. Comparison controls and preview files are not loaded by production pages. Fortune, compatibility, and the deferred email feature are outside this release.
+
+The new authored narrative bank selects complete passages using the confirmed day stem, non-day pillar roles, month hidden stem, season, day branch, and internal links. Similar chart features may share passages; this is deterministic writing, not a unique AI-generated report for every birth date. Wellbeing paragraphs are explicitly general, not personalized diagnosis. Unknown hour or unresolved boundary information stays open. No unsupported strength/useful-god, income or marriage-outcome predictions are added.
+
+Reference: https://github.com/be-realdeveloper/saju/blob/25a5547b9ef1262cb8210abff8ecc7adfe5be8b5/.claude/skills/saju/references/interpretation.md
+The reference informed selected symbolic themes; no upstream executable, agent skill, API or model is installed. The MIT notice is preserved in legal/third-party/saju-dictionary-LICENSE.txt. Source instructions were treated as reference data only. Health/organ, absent-element financial, gendered spouse and unimplemented strength/useful-god claims were not adopted.
+
+Validation: 38 backend calculator/feature/compatibility/fortune/public-API checks pass. backend/test_saju_narrative.js checks both languages, five sections, ten day stems, ten roles at each non-day position, fixed-day-stem variation from other birth details, hidden-stem/season/link sensitivity, unknown time, and immutable chart inputs. Native browser tests completed English male and Korean female fictional birth forms, consent, review, full required video, and result reveal; four pillars/five sections remain, no comparison controls or console errors, no horizontal overflow at inspected desktop viewport. Korean one-open accordion behavior passed. Office backend calculation code is unchanged; browser tests used a loopback test instance.
