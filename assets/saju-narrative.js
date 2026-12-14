@@ -58,5 +58,6 @@
  ]};
  }
  function apply(root,chart,lang){const copy=read(chart,lang),block=root.querySelector('.sample-explanations');if(!block)return;block.querySelector('h2').nextElementSibling.textContent=copy.intro;const lists=block.querySelectorAll('.trait-card ul');[copy.strengths,copy.challenges].forEach((items,i)=>lists[i].replaceChildren(...items.map(text=>{const e=document.createElement('li');e.textContent=text;return e;})));block.querySelectorAll('.reading-section').forEach((section,i)=>{section.querySelectorAll(':scope > p').forEach(e=>e.remove());copy.sections[i].forEach(text=>{const p=document.createElement('p');p.textContent=text;section.append(p);});});}
- window.SaebokSajuNarrative={read,apply};
+ function profile(chart,lang){const ko=lang==='ko',f=chart.interpretation||{},v=f.visibleRoles||{},pick=key=>(rows[key]||rows.peers)[ko?'ko':'en'].slice();return {core:pick(f.focusRole||v.month||v.hour||v.year),work:pick(v.month||f.focusRole||v.year),hour:v.hour?pick(v.hour):null,year:v.year?pick(v.year):null,hidden:f.hiddenStems?.month?.[0]?pick(f.hiddenStems.month[0].role):null,day:stems[chart.pillars.day.stem]?.[ko?1:0]||'',season:season[f.season]?.[ko?1:0]||''};}
+ window.SaebokSajuNarrative={read,apply,profile,role:(key,lang)=>(rows[key]||rows.peers)[lang==='ko'?'ko':'en'].slice()};
 })();
