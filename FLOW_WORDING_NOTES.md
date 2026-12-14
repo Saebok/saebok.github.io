@@ -14,3 +14,9 @@ Validation:
 - Saju narrative regression and existing whole-chart, 200 bilingual pair, 20 bilingual wealth render, Korean narrative tests pass.
 - Native browser fictional English and Korean Fortune flows completed consent/review/full required video/results: six main topics, six annual entries, ten decade entries, three date groups, visual chart retained; no comparison controls, horizontal overflow at inspected desktop viewport, or console errors.
 - Native browser English and Korean Compatibility flows completed both profiles, consent/review/full video/results. Two charts, eight pillar cards (unknown slots retained), six main sections, original per-language subheadings retained. Korean unknown-time case displays the limitation; one-open accordion behavior passes; no comparison controls, desktop overflow or console errors.
+
+## Attraction-only revision
+
+Compatibility attraction now uses reciprocal month-role scenes, receiver focus roles, hidden day/month roles, known hour and hidden-hour roles. Local review and measured before/after results: preview/korean-saju/ATTRACTION_REVIEW.md. Other five compatibility sections, Saju/Fortune wording, charts, layout and accordion logic are unchanged. Similar features can still share passages; this is not a measurement of actual attraction.
+
+Attraction validation: both languages yield 12 distinct main attraction sections across 12 varied pairs (previously 5), and 12 across 12 time-only variants (previously 1). Local regression checks confirm both-partner feature sensitivity, 29-case swap invariance, unknown-hour limits, exact preservation of the other five sections and Fortune wording. Browser result-renderer checks preserve chart/meter/animal/details DOM, original language-specific headings and one-open accordions. Preview controls, test fixtures, and the deferred email prototype are excluded from this release.
