@@ -1,5 +1,13 @@
 # Bilingual chart-dependent Saju wording
 
+## Current status — 2026-12-14
+
+The full bilingual section audit is live, including the Saju relationship revision and the later pass over every section. Saju no longer reuses its full introduction as body text; career, relationships and other reflections have separate purposes. Unknown boundary information is kept open. Charts, layout and accordions are retained; email remains on hold.
+
+The acceptance record, 53-case/120-input-check coverage, limitations and required future checks are maintained in [SECTION_REVIEW.md](SECTION_REVIEW.md). The dated implementation notes below describe earlier steps and do not override that checklist.
+
+## Earlier Saju updates
+
 Applied to the real English and Korean Saju pages. Existing layout, charts, five expandable interpretation sections, consent/review/video flow, and calculator remain unchanged. Comparison controls and preview files are not loaded by production pages. Fortune, compatibility, and the deferred email feature are outside this release.
 
 The new authored narrative bank selects complete passages using the confirmed day stem, non-day pillar roles, month hidden stem, season, day branch, and internal links. Similar chart features may share passages; this is deterministic writing, not a unique AI-generated report for every birth date. Wellbeing paragraphs are explicitly general, not personalized diagnosis. Unknown hour or unresolved boundary information stays open. No unsupported strength/useful-god, income or marriage-outcome predictions are added.

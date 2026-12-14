@@ -1,5 +1,9 @@
 # Review contract for all three bilingual readings
 
+## Verified live status — 2026-12-14
+
+The comprehensive code update (`8e7f2fa`) and future-review automation (`6ba5bc8`) are live. GitHub Pages deployment and the Reading section quality workflow passed; published narrative assets and all six reading pages matched the tested files. This checklist governs later edits. Email remains on hold.
+
 ## What changed
 
 The earlier report-level tests allowed a report to pass when only one section changed. They also missed the same paragraph appearing under different headings. This pass reviews the complete set of 17 main sections in English and Korean, plus period stories, factual calendar content, traits, unknown inputs, and chart retention.

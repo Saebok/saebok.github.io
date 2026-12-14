@@ -1,5 +1,11 @@
 # Fortune and Compatibility narrative release
 
+## Current status — 2026-12-14
+
+The full section-wide update is live in English and Korean. Fortune separates money, work evidence, business trials, obstacles, budget habits and weekly actions. Annual and decade watchpoints have distinct roles. Compatibility merges shared themes and separates closeness, communication, misunderstandings, repair and long-term care, while retaining the attraction work, charts and layout. Email remains on hold.
+
+Use [SECTION_REVIEW.md](SECTION_REVIEW.md) as the current acceptance record and future review contract. Earlier step-by-step release notes below are historical where superseded.
+
 The real English and Korean Fortune and Compatibility pages now use authored, complete, everyday-language passages through assets/flow-narratives.js. Layout/CSS, headings, charts, compatibility meter, animal symbols, consent/review/video flow, annual/decade accordions, and almanac date selections are retained. English relationship subheadings remain; Korean keeps its previously approved layout without those subheadings. Comparison controls are local-preview-only. Email remains deferred and is excluded.
 
 Fortune combines confirmed day-stem, focus/month/year/hour roles, month hidden-stem context and season into all six money/work/business/habits/action sections. Annual and decade narratives use each period's actual role plus natal echoes and stem/branch links. Childhood cycles use explicitly general age-appropriate reflection instead of adult income advice. Calendar dates and their calculation rules remain untouched.

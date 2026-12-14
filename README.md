@@ -1,5 +1,17 @@
 # 새복 · Saebok / New Luck
 
+## Current reading status — 2026-12-14
+
+The comprehensive English/Korean wording update is published for all three scrolls. Code release: `8e7f2fa`; automatic quality checks and future-review instructions: `6ba5bc8`. GitHub Pages deployment and the Reading section quality workflow both passed. Published narrative assets and all six reading HTML pages were verified against the tested files.
+
+The review covers all 17 main sections, annual/decade stories, factual calendar output, traits, unknown inputs, reciprocal partner participation and preserved charts/accordions. Earlier whole-report variation checks missed repetitive individual sections and recycled advice across headings. The current section-level test covers 53 fictional cases across all ten Day Masters and month roles, plus 120 declared-input checks. It found no repeated exact paragraphs across a report's main headings in those cases.
+
+Similar chart features can still share passages. General wellbeing, factual calendar explanations, method notes and consent intentionally remain general; they are not disguised as personalized findings. These checks establish coverage and behavior, not perfect prose for every reader or predictive validity. Future changes require the full section review and rendered examples in both languages; do not return to checking only whether whole reports differ.
+
+Layout, chart values/visuals, date selections, video flow and + accordion behavior are preserved. There is no paid AI or new office-service deployment. Email remains on hold: no live collection, sending, database integration or email UI has been activated.
+
+Authoritative checklist and repeatable commands: [SECTION_REVIEW.md](SECTION_REVIEW.md). Scope-specific history: [SAJU_WORDING_NOTES.md](SAJU_WORDING_NOTES.md) and [FLOW_WORDING_NOTES.md](FLOW_WORDING_NOTES.md).
+
 Korean and English traditional Saju readings with calculated charts and written interpretation rules. Three scrolls: Four Pillars (Saju), Compatibility, and Wealth & Fortune. No paid or external interpretation service is connected.
 
 GitHub Pages hosts the static interface. The calculator runs on the office server; public reading pages show the localized availability fallback until a public backend is separately configured. Do not expose the office development server directly. Birth inputs and results are processed in working memory, without intentional database/file/browser-storage retention or request logging. Nicknames remain in the browser.
