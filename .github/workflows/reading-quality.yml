@@ -1,0 +1,47 @@
+name: Reading section quality
+on:
+  push:
+    paths:
+      - 'assets/**'
+      - 'html/homepage/**'
+      - 'backend/**'
+      - '.github/workflows/reading-quality.yml'
+  pull_request:
+    paths:
+      - 'assets/**'
+      - 'html/homepage/**'
+      - 'backend/**'
+      - '.github/workflows/reading-quality.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: reading-quality-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  sections:
+    # Standard hosted runners are free for public repos; never run if made private.
+    if: github.event.repository.private == false
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: python -m pip install -r backend/requirements.txt
+      - name: Build fictional section cases
+        run: python backend/make_quality_fixtures.py > /tmp/saebok-quality-fixtures.json
+      - name: Check all sections in both languages
+        run: node backend/test_section_quality.js /tmp/saebok-quality-fixtures.json
+      - name: Check Saju and shared flow regressions
+        run: |
+          python backend/make_chart_test_fixture.py > /tmp/saebok-flow-fixtures.json
+          node backend/test_saju_narrative.js /tmp/saebok-flow-fixtures.json
+          node backend/test_saju_love.js /tmp/saebok-flow-fixtures.json
+          node backend/test_flow_narratives.js /tmp/saebok-flow-fixtures.json
